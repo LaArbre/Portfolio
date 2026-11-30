@@ -12,8 +12,8 @@ CV_DATA.profil = {
   // Le visiteur indique ce qu'il cherche : ça devient le titre du CV
   // (la première est celle affichée par défaut)
   accroches: [
-    { id: "acc-poly", label: "Un profil back-end et sécurité", text: "Développeur back-end, bases de données et cybersécurité" },
-    { id: "acc-dev", label: "Un développeur back-end", text: "Développeur back-end et bases de données" },
+    { id: "acc-poly", label: "Un profil back-end et sécurité", text: "Développeur back-end junior — bases de données et cybersécurité" },
+    { id: "acc-dev", label: "Un développeur back-end", text: "Développeur back-end junior — Python, Node.js, SQL" },
     { id: "acc-cyber", label: "Un profil cybersécurité", text: "Profil junior en cybersécurité" }
   ],
 
@@ -21,7 +21,7 @@ CV_DATA.profil = {
   disponibilite: "Recherche une alternance · Disponible immédiatement",
 
   resume:
-    "Diplômé d'un BTS SIO SLAM, je développe en Python et Node.js, avec un goût marqué pour les bases de données et la cybersécurité. Je recherche une alternance en licence pro cybersécurité, ou à défaut un premier emploi.",
+    "Diplômé d'un BTS SIO SLAM, je développe en Python et Node.js et conçois des bases de données relationnelles. Je recherche une alternance en licence professionnelle cybersécurité, ou à défaut un premier emploi en développement.",
 
   // Adresse du site : encodée dans le QR code du bandeau du CV
   site: "https://laarbre.github.io/Portfolio/",
@@ -49,7 +49,7 @@ CV_DATA.profil = {
 
   // Affiché sur la page Profil uniquement (pas sur le CV)
   objectifs: {
-    court: ["Décrocher une alternance en licence professionnelle cybersécurité, ou à défaut un premier poste", "Progresser en développement back-end et en bases de données", "Renforcer mes compétences en cybersécurité"],
-    long: ["Me spécialiser en back-end et en bases de données", "Évoluer vers un poste en cybersécurité", "Continuer à me former"]
+    court: ["Alternance en licence professionnelle cybersécurité", "À défaut, premier poste en développement back-end"],
+    long: ["Spécialisation en back-end et bases de données", "Évolution vers la cybersécurité"]
   }
 };

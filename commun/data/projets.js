@@ -12,7 +12,7 @@ CV_DATA.projets = [
     title: "Refonte de Pupsbot",
     year: "Depuis nov. 2026",
     stack: "Node.js · Redis · MySQL · Docker",
-    desc: "Refactorisation et nettoyage du code d'un bot osu! en production. Conception d'une passerelle vers l'API osu! : cache mémoire, Redis et base de données, rate limiter et files d'attente à priorité stricte pour réduire les temps de réponse.",
+    desc: "Refactorisation d'un bot osu! en production. Passerelle vers l'API osu! : cache à trois niveaux (mémoire, Redis, base de données), limitation de débit et files à priorité stricte.",
     link: "https://github.com/Pupariaa/pupsbot",
     on: true
   },
@@ -20,14 +20,14 @@ CV_DATA.projets = [
     id: "p-pwd",
     title: "Gestionnaire de mots de passe",
     stack: "Python · SQLite",
-    desc: "Stockage chiffré des identifiants, mot de passe maître haché et salé.",
+    desc: "Identifiants chiffrés, mot de passe maître haché et salé.",
     on: true
   },
   {
     id: "p-agent",
     title: "AgentNLU",
     stack: "Python · NLP",
-    desc: "Prototype d'agent conversationnel qui interprète des demandes en langage naturel.",
+    desc: "Prototype d'agent conversationnel interprétant des demandes en langage naturel.",
     link: "https://github.com/laarbre/AgentNLU",
     on: true
   },
@@ -35,7 +35,7 @@ CV_DATA.projets = [
     id: "p-orm",
     title: "UniPyORM",
     stack: "Python · ORM",
-    desc: "ORM léger en Python pour manipuler des bases de données relationnelles.",
+    desc: "ORM léger pour bases de données relationnelles.",
     link: "https://github.com/laarbre/UniPyORM",
     on: true
   },
@@ -44,7 +44,7 @@ CV_DATA.projets = [
     title: "Application de musique",
     year: "2024",
     stack: "JavaScript · VM serveur",
-    desc: "Application web d'écoute et de téléchargement de musique, hébergée sur une machine virtuelle. Réalisée seul, de la conception à la mise en ligne.",
+    desc: "Application web d'écoute et de téléchargement, conçue et hébergée seul sur une machine virtuelle.",
     on: false
   },
   {
@@ -52,14 +52,14 @@ CV_DATA.projets = [
     title: "Traitement communication",
     year: "2025",
     stack: "Python · SQLite",
-    desc: "Script de collecte et d'archivage de données dans une base SQLite.",
+    desc: "Collecte et archivage de données dans une base SQLite.",
     on: false
   },
   {
     id: "p-notes",
     title: "Notes sécurisées",
     stack: "Python · Tkinter · SQLite",
-    desc: "Application de prise de notes protégée par authentification.",
+    desc: "Prise de notes protégée par authentification.",
     on: false
   },
   {
@@ -67,14 +67,14 @@ CV_DATA.projets = [
     title: "Bot Discord",
     year: "2023",
     stack: "Python",
-    desc: "Gestion des rôles, automatisation de tâches et animations sur un serveur Discord.",
+    desc: "Gestion des rôles et automatisation de tâches sur un serveur Discord.",
     on: false
   },
   {
     id: "p-bklight",
     title: "BkLightToolkit",
     stack: "Python · Matériel",
-    desc: "Bibliothèque pour piloter les matrices LED BK-Light ACT1026.",
+    desc: "Bibliothèque de pilotage des matrices LED BK-Light ACT1026.",
     link: "https://github.com/laarbre/BkLightToolkit",
     on: false
   }

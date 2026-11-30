@@ -15,17 +15,17 @@ CV_DATA.competences = [
     items: [
       {
         id: "s-sql", name: "SQL — MySQL, SQLite", on: true,
-        desc: "Modélisation de bases relationnelles et écriture de requêtes.",
+        desc: "Modélisation de bases relationnelles et requêtes.",
         usages: ["p-pupsbot", "p-comm", "p-pwd", "p-notes", "f-bts"]
       },
       {
         id: "s-redis", name: "Redis — cache", on: true,
-        desc: "Mise en cache des réponses d'une API pour limiter les appels et les temps d'attente.",
+        desc: "Mise en cache pour réduire les appels à une API.",
         usages: ["p-pupsbot"]
       },
       {
         id: "s-mvc", name: "MVC & ORM", on: true,
-        desc: "Architecture d'application en couches ; développement d'un ORM en Python.",
+        desc: "Architecture en couches ; conception d'un ORM en Python.",
         usages: ["p-orm", "f-bts"]
       }
     ]
@@ -36,17 +36,17 @@ CV_DATA.competences = [
     items: [
       {
         id: "s-py", name: "Python", on: true,
-        desc: "Langage principal : scripts d'automatisation, bases SQLite, bots, outils d'IA.",
+        desc: "Langage principal : automatisation, bases de données, outils d'IA.",
         usages: ["x-tech", "x-jgsi", "p-agent", "p-orm", "p-pwd", "p-bot"]
       },
       {
         id: "s-js", name: "JavaScript — Node.js", on: true,
-        desc: "Interfaces web, et côté serveur avec Node.js.",
+        desc: "Interfaces web et services côté serveur.",
         usages: ["p-pupsbot", "x-md6", "p-music"]
       },
       {
         id: "s-php", name: "PHP", on: true,
-        desc: "Développement côté serveur selon le modèle MVC.",
+        desc: "Développement serveur selon le modèle MVC.",
         usages: ["f-bts"]
       },
       {
@@ -56,12 +56,12 @@ CV_DATA.competences = [
       },
       {
         id: "s-bash", name: "Bash", on: true,
-        desc: "Scripts d'automatisation et administration de serveurs Linux.",
+        desc: "Automatisation et administration Linux.",
         usages: ["x-jgsi", "x-md6"]
       },
       {
         id: "s-autres", name: "Java, C++, Windev, PowerShell", on: false,
-        desc: "Langages étudiés en formation.",
+        desc: "Étudiés en formation.",
         usages: ["f-bts"]
       }
     ]
@@ -77,7 +77,7 @@ CV_DATA.competences = [
       },
       {
         id: "s-rgpd", name: "RGPD", on: true,
-        desc: "Obligations liées aux données personnelles ; recommandations de l'ANSSI et de la CNIL.",
+        desc: "Protection des données personnelles ; recommandations ANSSI et CNIL.",
         usages: ["f-bts"]
       },
       {
@@ -93,17 +93,22 @@ CV_DATA.competences = [
     items: [
       {
         id: "s-linux", name: "Linux, Windows & virtualisation", on: true,
-        desc: "Installation et administration de serveurs, de postes et de machines virtuelles.",
+        desc: "Administration de serveurs, de postes et de machines virtuelles.",
         usages: ["x-jgsi", "p-music"]
       },
       {
         id: "s-reseau", name: "Réseau — IP, SSH, FTP, Nmap", on: true,
-        desc: "Adressage IP, accès à distance, analyse et sécurisation d'un réseau.",
+        desc: "Adressage, accès distant, analyse et sécurisation.",
         usages: ["x-jgsi"]
       },
       {
+        id: "s-docker", name: "Docker", on: false,
+        desc: "Conteneurisation d'une architecture multi-services.",
+        usages: ["p-pupsbot"]
+      },
+      {
         id: "s-git", name: "Git & GitHub", on: true,
-        desc: "Gestion de versions et publication de mes projets.",
+        desc: "Gestion de versions et publication de projets.",
         usages: ["p-pupsbot", "p-orm", "p-agent", "p-bklight"]
       }
     ]
@@ -114,12 +119,12 @@ CV_DATA.competences = [
     items: [
       {
         id: "s-vba", name: "Excel & macros VBA", on: false,
-        desc: "Automatisation de l'analyse de données dans Excel.",
+        desc: "Automatisation de l'analyse de données.",
         usages: ["x-md6"]
       },
       {
-        id: "s-libre", name: "LibreOffice / OpenOffice", on: false,
-        desc: "Utilisées pendant la MC SNO.",
+        id: "s-libre", name: "LibreOffice", on: false,
+        desc: "Suite bureautique utilisée en formation.",
         usages: ["f-mc"]
       }
     ]
