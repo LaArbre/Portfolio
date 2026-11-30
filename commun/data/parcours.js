@@ -49,22 +49,10 @@ CV_DATA.experiences = [
     on: true
   },
   {
-    id: "x-aldi",
-    role: "Employé polyvalent",
-    company: "Aldi — Soultz-sous-Forêts",
-    date: "2025",
-    tags: ["Relation client", "Travail en équipe"],
-    bullets: [
-      "Encaissement et accueil des clients",
-      "Mise en rayon et réassort"
-    ],
-    on: false
-  },
-  {
     id: "x-didiland",
     role: "Opérateur de manège",
     company: "DidiLand",
-    date: "Saisons 2023 et 2024",
+    date: "Saisons 2023, 2024 et 2026",
     tags: ["Sécurité", "Accueil du public"],
     bullets: [
       "Conduite de la Bûche en autonomie et du Didi-Raft en binôme",
@@ -73,10 +61,22 @@ CV_DATA.experiences = [
     on: false
   },
   {
+    id: "x-aldi",
+    role: "Employé polyvalent",
+    company: "Aldi — Colmar",
+    date: "Août 2025",
+    tags: ["Relation client", "Travail en équipe"],
+    bullets: [
+      "Encaissement et accueil des clients",
+      "Mise en rayon et réassort"
+    ],
+    on: false
+  },
+  {
     id: "x-mairie",
     role: "Agent polyvalent",
     company: "Commune de Mertzwiller",
-    date: "2022",
+    date: "Août 2022",
     tags: ["Travaux", "Administratif"],
     bullets: [
       "Petits travaux électriques et travaux d'entretien",

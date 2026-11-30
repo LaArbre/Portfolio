@@ -18,10 +18,10 @@ CV_DATA.profil = {
   ],
 
   // Affiché dans le bandeau du CV et sur la page Profil
-  disponibilite: "Disponible immédiatement",
+  disponibilite: "Recherche une alternance · Disponible immédiatement",
 
   resume:
-    "Diplômé d'un BTS SIO option SLAM en 2026, je développe principalement en Python et je travaille sur des bases de données relationnelles. Mes stages m'ont aussi amené à intervenir sur des réseaux et des serveurs Linux et Windows. Je recherche un premier emploi, une alternance ou une mission en développement back-end ou en cybersécurité.",
+    "Diplômé d'un BTS SIO option SLAM en 2026, je développe principalement en Python et je travaille sur des bases de données relationnelles. Mes stages m'ont aussi amené à intervenir sur des réseaux et des serveurs Linux et Windows. Je recherche en priorité une alternance en licence professionnelle informatique, option cybersécurité (idéalement au Cnam de Strasbourg, ou dans la formation que privilégie l'entreprise), ou à défaut un premier emploi en développement back-end ou en cybersécurité.",
 
   // Adresse du site : encodée dans le QR code du bandeau du CV
   site: "https://laarbre.github.io/Portfolio/",
@@ -49,7 +49,7 @@ CV_DATA.profil = {
 
   // Affiché sur la page Profil uniquement (pas sur le CV)
   objectifs: {
-    court: ["Obtenir un premier poste ou une alternance après le BTS", "Progresser en développement back-end et en bases de données", "Renforcer mes compétences en cybersécurité"],
+    court: ["Décrocher une alternance en licence professionnelle cybersécurité, ou à défaut un premier poste", "Progresser en développement back-end et en bases de données", "Renforcer mes compétences en cybersécurité"],
     long: ["Me spécialiser en back-end et en bases de données", "Évoluer vers un poste en cybersécurité", "Continuer à me former"]
   }
 };
