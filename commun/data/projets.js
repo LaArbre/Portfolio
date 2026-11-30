@@ -45,7 +45,7 @@ CV_DATA.projets = [
     year: "2024",
     stack: "JavaScript · VM serveur",
     desc: "Application web d'écoute et de téléchargement de musique, hébergée sur une machine virtuelle. Réalisée seul, de la conception à la mise en ligne.",
-    on: true
+    on: false
   },
   {
     id: "p-comm",
