@@ -16,7 +16,12 @@ CV_DATA.competences = [
       {
         id: "s-sql", name: "SQL — MySQL, SQLite", on: true,
         desc: "Modélisation de bases relationnelles et écriture de requêtes.",
-        usages: ["p-comm", "p-pwd", "p-notes", "f-bts"]
+        usages: ["p-pupsbot", "p-comm", "p-pwd", "p-notes", "f-bts"]
+      },
+      {
+        id: "s-redis", name: "Redis — cache", on: true,
+        desc: "Mise en cache des réponses d'une API pour limiter les appels et les temps d'attente.",
+        usages: ["p-pupsbot"]
       },
       {
         id: "s-mvc", name: "MVC & ORM", on: true,
@@ -35,9 +40,9 @@ CV_DATA.competences = [
         usages: ["x-tech", "x-jgsi", "p-agent", "p-orm", "p-pwd", "p-bot"]
       },
       {
-        id: "s-js", name: "JavaScript", on: true,
-        desc: "Interfaces web, en stage et en projet personnel.",
-        usages: ["x-md6", "p-music"]
+        id: "s-js", name: "JavaScript — Node.js", on: true,
+        desc: "Interfaces web, et côté serveur avec Node.js.",
+        usages: ["p-pupsbot", "x-md6", "p-music"]
       },
       {
         id: "s-php", name: "PHP", on: true,
@@ -99,7 +104,7 @@ CV_DATA.competences = [
       {
         id: "s-git", name: "Git & GitHub", on: true,
         desc: "Gestion de versions et publication de mes projets.",
-        usages: ["p-orm", "p-agent", "p-bklight"]
+        usages: ["p-pupsbot", "p-orm", "p-agent", "p-bklight"]
       }
     ]
   },

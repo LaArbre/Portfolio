@@ -8,6 +8,15 @@ window.CV_DATA = window.CV_DATA || {};
 
 CV_DATA.projets = [
   {
+    id: "p-pupsbot",
+    title: "Refonte de Pupsbot",
+    year: "Depuis nov. 2026",
+    stack: "Node.js · Redis · MySQL · Docker",
+    desc: "Refactorisation et nettoyage du code d'un bot osu! en production. Conception d'une passerelle vers l'API osu! : cache mémoire, Redis et base de données, rate limiter et files d'attente à priorité stricte pour réduire les temps de réponse.",
+    link: "https://github.com/Pupariaa/pupsbot",
+    on: true
+  },
+  {
     id: "p-pwd",
     title: "Gestionnaire de mots de passe",
     stack: "Python · SQLite",
