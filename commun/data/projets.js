@@ -71,6 +71,14 @@ CV_DATA.projets = [
     on: false
   },
   {
+    id: "p-robot",
+    title: "Robot d'exploration",
+    year: "2023",
+    stack: "Arduino · C++",
+    desc: "Projet de bac en équipe : construction d'un robot Arduino capable de se déplacer et d'effectuer diverses actions.",
+    on: false
+  },
+  {
     id: "p-bklight",
     title: "BkLightToolkit",
     stack: "Python · Matériel",

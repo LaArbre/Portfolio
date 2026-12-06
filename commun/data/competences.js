@@ -60,9 +60,9 @@ CV_DATA.competences = [
         usages: ["x-jgsi", "x-md6"]
       },
       {
-        id: "s-autres", name: "Java, C++, Windev, PowerShell", on: false,
-        desc: "Étudiés en formation.",
-        usages: ["f-bts"]
+        id: "s-autres", name: "Java, C, C++, Windev, PowerShell", on: false,
+        desc: "Étudiés en formation ; C++ utilisé sur Arduino.",
+        usages: ["f-bts", "f-bac", "p-robot"]
       }
     ]
   },
@@ -123,8 +123,8 @@ CV_DATA.competences = [
         usages: ["x-md6"]
       },
       {
-        id: "s-libre", name: "LibreOffice", on: false,
-        desc: "Suite bureautique utilisée en formation.",
+        id: "s-libre", name: "Microsoft Office, LibreOffice, OpenOffice", on: false,
+        desc: "Suites bureautiques utilisées en formation.",
         usages: ["f-mc"]
       }
     ]
