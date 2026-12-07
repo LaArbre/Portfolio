@@ -33,7 +33,10 @@
       <div class="stepper-track" aria-hidden="true"><div class="stepper-fill"></div></div>
       <ol></ol>
     </nav>
-    <button type="button" class="btn btn-ghost topbar-contact" data-contact aria-label="Me contacter">${CV.iconeContact || ""}<span>Me contacter</span></button>`;
+    <div class="topbar-actions">
+      ${window.Theme ? Theme.bouton() : ""}
+      <button type="button" class="btn btn-ghost topbar-contact" data-contact aria-label="Me contacter">${CV.iconeContact || ""}<span>Me contacter</span></button>
+    </div>`;
 
   /* ---------- Les cases : une par étape ---------- */
   const liste = $(".stepper ol", topbar);

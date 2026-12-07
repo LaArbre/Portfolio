@@ -8,11 +8,10 @@
 .intro h1 { font: 600 clamp(40px, 6vw, 76px)/1.02 var(--serif); letter-spacing: -.02em; margin: var(--e-4) 0 var(--e-5); }
 .intro h1 em { font-style: italic; color: var(--accent); font-weight: 400; }
 
-.how { list-style: none; padding: 0; margin: var(--e-6) 0; display: grid; gap: var(--e-4); max-width: 520px; }
-.how li { display: grid; grid-template-columns: var(--e-7) 1fr; gap: var(--e-3); align-items: start; padding-top: var(--e-4); border-top: 1px solid var(--line); }
-.how li > span { font: 600 15px var(--serif); color: var(--accent); }
-.how div { color: var(--muted); font-size: 15px; }
-.how strong { display: block; font-weight: 600; color: var(--ink); }
+.how { list-style: none; padding: 0; margin: var(--e-6) 0; max-width: 520px; }
+.how li { display: grid; grid-template-columns: 120px 1fr; gap: var(--e-3); align-items: baseline; padding: var(--e-2) 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+.how li:last-child { border-bottom: 1px solid var(--line); }
+.how strong { font-weight: 600; color: var(--ink); }
 .intro-actions { display: flex; flex-wrap: wrap; gap: var(--e-3); }
 
 /* Pile de feuilles + CV qui se construit */
@@ -20,7 +19,7 @@
 .paper { position: absolute; inset: 40px 30px 30px 40px; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
 .paper-back { transform: rotate(5deg) translate(18px, 10px); }
 .paper-mid { transform: rotate(2.2deg) translate(8px, 4px); }
-.intro-sheet { transform: rotate(-1.5deg); border-radius: 4px; transition: transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s ease; }
+.intro-sheet { transform: rotate(-1.5deg); border-radius: 4px; transition: transform .35s var(--ease), box-shadow .35s ease; }
 .intro-sheet .cv-sheet { pointer-events: none; }
 
 /* Lien qui recouvre le CV : clic n'importe où -> page CV */
@@ -30,7 +29,7 @@
   border-radius: 6px; text-decoration: none;
 }
 .intro-visual-link > span {
-  padding: 10px 18px; border-radius: 99px; background: var(--ink); color: var(--bg);
+  padding: 10px 18px; border-radius: var(--pill); background: var(--ink); color: var(--bg);
   font-weight: 600; font-size: 15px; box-shadow: var(--shadow-lg);
   opacity: .9; transform: translateY(4px); transition: opacity .25s ease, transform .25s ease, background .2s ease;
 }
@@ -39,12 +38,12 @@
 .intro-visual-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .revele .intro-text > * { animation: rise .7s cubic-bezier(.2, .8, .2, 1) both; }
+  .revele .intro-text > * { animation: rise .7s var(--ease) both; }
   .revele .intro-text > *:nth-child(2) { animation-delay: .08s; }
   .revele .intro-text > *:nth-child(3) { animation-delay: .16s; }
   .revele .intro-text > *:nth-child(4) { animation-delay: .24s; }
   .revele .intro-text > *:nth-child(5) { animation-delay: .32s; }
-  .intro-sheet .cv-head, .intro-sheet .cv-sec { animation: build .6s cubic-bezier(.2, .8, .2, 1) both; }
+  .intro-sheet .cv-head, .intro-sheet .cv-sec { animation: build .6s var(--ease) both; }
   .intro-sheet .cv-head { animation-delay: .3s; }
   .intro-sheet .cv-main .cv-sec:nth-child(1) { animation-delay: .6s; }
   .intro-sheet .cv-side .cv-sec:nth-child(1) { animation-delay: .75s; }
@@ -66,4 +65,3 @@
   .intro { padding: 36px 16px 56px; }
   .intro-actions .btn { flex: 1 1 100%; }
 }
-.nowrap { white-space: nowrap; }

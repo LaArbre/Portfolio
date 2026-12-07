@@ -15,13 +15,13 @@
   CV.interrupteur = id => `
     <label class="cv-toggle">
       <input type="checkbox" data-id="${id}" ${state.sel.has(id) ? "checked" : ""}>
-      <span class="cv-toggle-on">${CV.CHECK} Sur le CV</span>
-      <span class="cv-toggle-off">+ Ajouter au CV</span>
+      <span class="pastille cv-toggle-on">${CV.CHECK} Sur le CV</span>
+      <span class="pastille cv-toggle-off">+ Ajouter au CV</span>
     </label>`;
 
   /* Carte de contenu (expérience, formation, projet) avec son interrupteur */
   CV.carte = (id, inner) => `
-    <article class="card" id="${id}">
+    <article class="card boite" id="${id}">
       <div class="card-body">${inner}</div>
       ${CV.interrupteur(id)}
     </article>`;

@@ -65,7 +65,12 @@
   --warn: #95561a;
   --shadow: 0 1px 2px rgba(40, 30, 15, .06), 0 8px 24px rgba(40, 30, 15, .08);
   --shadow-lg: 0 2px 6px rgba(40, 30, 15, .08), 0 30px 60px -20px rgba(40, 30, 15, .28);
-  --radius: 14px;
+  --radius: 14px;      /* boîtes */
+  --radius-sm: 10px;   /* petits blocs, encarts */
+  --pill: 99px;        /* pastilles */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  /* Fond flouté des barres collantes (haut et bas) */
+  --verre: color-mix(in srgb, var(--bg) 88%, transparent);
   --font: "Inter", "Inter Secours", system-ui, -apple-system, "Segoe UI", sans-serif;
   --serif: "Fraunces", "Fraunces Secours", Georgia, "Times New Roman", serif;
   --topbar-h: 76px;
@@ -81,29 +86,23 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #15171c;
-    --surface: #1d2027;
-    --surface-2: #252932;
-    --ink: #ece7de;
-    --muted: #a19b90;
-    --line: #333844;
-    --accent: #dd9a5d;
-    --accent-soft: #3a2c1f;
-    --accent-ink: #1a140e;
-    --slate: #c9d2e3;
-    --ok: #79c495;
-    --warn: #e0a15c;
-    --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
-    --shadow-lg: 0 2px 6px rgba(0, 0, 0, .3), 0 30px 60px -20px rgba(0, 0, 0, .6);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #15171c; --surface: #1d2027; --surface-2: #252932; --ink: #ece7de; --muted: #a19b90;
-  --line: #333844; --accent: #dd9a5d; --accent-soft: #3a2c1f; --accent-ink: #1a140e; --slate: #c9d2e3;
-  --ok: #79c495; --warn: #e0a15c; color-scheme: dark;
+/* Thème sombre : par défaut. Le clair s'obtient avec le bouton (data-theme="light", voir theme.js) */
+:root:not([data-theme="light"]) {
+  --bg: #15171c;
+  --surface: #1d2027;
+  --surface-2: #252932;
+  --ink: #ece7de;
+  --muted: #a19b90;
+  --line: #333844;
+  --accent: #dd9a5d;
+  --accent-soft: #3a2c1f;
+  --accent-ink: #1a140e;
+  --slate: #c9d2e3;
+  --ok: #79c495;
+  --warn: #e0a15c;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 8px 24px rgba(0, 0, 0, .25);
+  --shadow-lg: 0 2px 6px rgba(0, 0, 0, .3), 0 30px 60px -20px rgba(0, 0, 0, .6);
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -148,15 +147,44 @@ p { margin: 0; }
 .link-btn { background: none; border: 0; padding: 0; color: var(--muted); font: inherit; text-decoration: underline; cursor: pointer; }
 .link-btn:hover { color: var(--ink); }
 
+/* ---------- Utilitaires ---------- */
 /* Centrage optique (voir CV.optique dans etat.js) */
 .optique { display: inline-block; line-height: 1; }
 .optique.optique-multi { line-height: inherit; }
+.nowrap { white-space: nowrap; }
 
 /* ---------- Textes ---------- */
+/* Petit libellé en capitales espacées. Variantes : couleur, taille. */
 .kicker {
   font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
 }
 .lead { color: var(--muted); font-size: 17px; max-width: 60ch; }
+/* Titre d'une boîte (expérience, projet, compétence) */
+.titre-carte { font: 600 18px/1.25 var(--serif); }
+
+/* ---------- Composants partagés ---------- */
+/* Boîte : fond clair, filet, coins arrondis (cartes, panneaux, choix) */
+.boite { padding: var(--e-5); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+/* Pastille : "Sur le CV", lien GitHub */
+.pastille {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: var(--pill);
+  font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.pastille svg { width: 12px; height: 12px; }
+
+/* Bouton thème : un rond discret. Soleil en sombre (passer au clair), lune en clair */
+.theme-bouton {
+  flex: none; width: 36px; height: 36px; padding: 0; display: grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer;
+  transition: color .15s ease, border-color .15s ease;
+}
+.theme-bouton:hover { color: var(--accent); border-color: var(--accent); }
+.theme-bouton:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.theme-bouton svg { width: 18px; height: 18px; }
+:root[data-theme="light"] .ic-soleil, :root:not([data-theme="light"]) .ic-lune { display: none; }
+/* Accueil (pas de bandeau) : en haut à droite de la page */
+.theme-coin { position: absolute; top: var(--e-5); right: var(--e-5); z-index: 5; }
 
 /* ---------- Mise en page des pages ---------- */
 .page { max-width: 1320px; margin: 0 auto; padding: var(--e-7) var(--e-6) var(--e-8); }
@@ -172,7 +200,7 @@ p { margin: 0; }
 /* Fond flouté sur toute la largeur de l'écran (pas seulement la colonne) */
 .step-nav::before {
   content: ""; position: absolute; inset: 0 -100vmax; z-index: -1;
-  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  background: var(--verre);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
   border-top: 1px solid var(--line);
 }
@@ -183,6 +211,7 @@ p { margin: 0; }
   .page { padding: var(--e-5) var(--e-4) var(--e-7); }
   .lead { font-size: 16px; }
   .step-nav .btn { flex: 1; }
+  .boite { padding: var(--e-4); }
 }
 
 /* =========================================================
@@ -211,7 +240,7 @@ html { background: var(--bg); }
   .revele main > :not(.step-nav):not(.workspace-main):not(.intro),
   .revele .workspace-main > :not(.step-nav),
   .revele .intro > * {
-    animation: entree .4s cubic-bezier(.2, .8, .2, 1) both;
+    animation: entree .4s var(--ease) both;
   }
   .revele .workspace-main > :nth-child(2), .revele main > :nth-child(2) { animation-delay: .06s; }
   .revele .workspace-main > :nth-child(3), .revele main > :nth-child(3) { animation-delay: .12s; }
@@ -229,7 +258,7 @@ html { background: var(--bg); }
    la dernière ligne d'une carte : le texte est alors exactement aussi
    loin du bord en haut et en bas qu'à gauche et à droite.
    ========================================================= */
-.skill-head h3, .card-top strong, .card-top .date, .info h2, .panel-card h2, .contact-head h2 {
+.titre-carte, .card-top .date, .info h2, .panel-card h2, .contact-head h2 {
   text-box: trim-both cap alphabetic;
 }
 .card-body > :last-child, .skill > .skill-desc:last-child, .objectifs ul,

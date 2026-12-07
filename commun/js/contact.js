@@ -32,7 +32,7 @@
   const sujet = encodeURIComponent("Prise de contact depuis votre portfolio");
 
   const ligne = (ic, label, valeur, actions) => `
-    <li class="contact-ligne">
+    <li class="contact-ligne boite">
       <span class="contact-ic">${icone(ic)}</span>
       <span class="contact-txt"><small>${label}</small><strong>${esc(valeur)}</strong></span>
       <span class="contact-actions">${actions}</span>
@@ -47,7 +47,7 @@
     <div class="contact-head">
       <div>
         <h2 id="contact-titre">Me contacter</h2>
-        ${p.disponibilite ? `<p class="contact-dispo">${esc(p.disponibilite)}</p>` : ""}
+        ${p.disponibilite ? `<p class="kicker contact-dispo">${esc(p.disponibilite)}</p>` : ""}
       </div>
       <button type="button" class="contact-close" aria-label="Fermer"><span class="optique">×</span></button>
     </div>

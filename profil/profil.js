@@ -16,7 +16,7 @@
 
   document.getElementById("contenu-etape").innerHTML = `
     <section class="presentation">
-      ${p.disponibilite ? `<p class="dispo">${esc(p.disponibilite)}</p>` : ""}
+      ${p.disponibilite ? `<p class="kicker dispo">${esc(p.disponibilite)}</p>` : ""}
       <p class="quote">${esc(p.resume)}</p>
     </section>
 
@@ -26,7 +26,7 @@
         <p>Votre réponse devient le titre de votre CV.</p>
       </div></div>
       <div class="radio-list" role="radiogroup" aria-labelledby="titre-accroche">${p.accroches.map(a => `
-        <label class="pick radio">
+        <label class="pick radio boite">
           <input type="radio" name="accroche" value="${a.id}" ${a.id === state.accroche ? "checked" : ""}>
           <span class="pick-dot"></span>
           <span><strong>${esc(a.label)}</strong><small>${esc(a.text)}</small></span>
@@ -34,22 +34,22 @@
     </section>
 
     <div class="infos">
-      <section class="info">
+      <section class="info boite">
         <h2>Me joindre</h2>
         <dl class="info-list">${p.contacts.map(c => `<div><dt>${esc(c.label)}</dt><dd>${lien(c)}</dd></div>`).join("")}</dl>
       </section>
 
-      <section class="info">
+      <section class="info boite">
         <h2>Langues</h2>
         <dl class="info-list">${p.langues.map(l => `<div><dt>${esc(l.name)}</dt><dd><span class="niveau"><span class="optique">${esc(l.level)}</span></span></dd></div>`).join("")}</dl>
       </section>
 
-      <section class="info">
+      <section class="info boite">
         <h2>En dehors du code</h2>
         <ul class="info-tags">${p.loisirs.map(l => `<li>${esc(l.name)}</li>`).join("")}</ul>
       </section>
 
-      <section class="info">
+      <section class="info boite">
         <h2>Objectifs</h2>
         <div class="objectifs">
           <div><h3>Court terme</h3><ul>${p.objectifs.court.map(o => `<li>${esc(o)}</li>`).join("")}</ul></div>

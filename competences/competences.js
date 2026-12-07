@@ -18,9 +18,9 @@
   };
 
   const carte = s => `
-    <article class="skill">
+    <article class="skill boite">
       <div class="skill-head">
-        <h3>${esc(s.name)}</h3>
+        <h3 class="titre-carte">${esc(s.name)}</h3>
         ${CV.interrupteur(s.id)}
       </div>
       <p class="skill-desc">${esc(s.desc)}</p>
@@ -34,11 +34,11 @@
   document.getElementById("contenu-etape").innerHTML =
     D.competences.map(g => `
       <section class="block skill-group">
-        <h2 class="skill-group-title">${esc(g.label)}</h2>
+        <h2 class="kicker skill-group-title">${esc(g.label)}</h2>
         <div class="skill-grid">${g.items.map(carte).join("")}</div>
       </section>`).join("") +
     `<section class="block skill-group">
-      <h2 class="skill-group-title">Certifications</h2>
+      <h2 class="kicker skill-group-title">Certifications</h2>
       <ul class="certifs">${(D.certifications || []).map(c => `<li>${esc(c)}</li>`).join("")}</ul>
     </section>`;
 
