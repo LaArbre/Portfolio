@@ -40,9 +40,9 @@
     if (!e.target.matches("input[data-id]")) return;
     CV.setMany([e.target.dataset.id], e.target.checked);
     // Seule la pastille cliquée change de texte : on ne recentre qu'elle
-    // (le rond +/✓ de la page Parcours n'a pas de texte : rien à recentrer)
-    const pastille = e.target.closest(".cv-toggle");
-    if (pastille) CV.optique(pastille);
+    // (pour le rond +/✓ de Parcours : sa nouvelle icône et la bulle « Sur le CV »)
+    const zone = e.target.closest(".cv-toggle, .cv-rond");
+    if (zone) CV.optique(zone);
   });
 
   /* À appeler par chaque page, une fois son contenu affiché */

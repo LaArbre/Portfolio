@@ -151,6 +151,7 @@ p { margin: 0; }
 /* Centrage optique (voir CV.optique dans etat.js) */
 .optique { display: inline-block; line-height: 1; }
 .optique.optique-multi { line-height: inherit; }
+.optique.optique-fixe { line-height: inherit; }   /* boutons des barres : hauteur inchangée */
 .nowrap { white-space: nowrap; }
 
 /* ---------- Textes ---------- */

@@ -280,6 +280,8 @@
     const collee = getComputedStyle(frise).position === "sticky";
     document.documentElement.style.setProperty("--h-frise", collee ? `${frise.offsetHeight}px` : "0px");
     if (courant) marquer(courant);
+    // Les noms viennent d'être recréés : centrage optique de leur texte
+    CV.optique(piste);
   };
 
   /* ---------- Survol de la frise -> le détail défile ---------- */
@@ -354,12 +356,19 @@
   };
 
   // Souris : petit délai, pour ne pas faire défiler la page quand on ne fait que traverser la frise
+  // La frise est-elle collée sous la barre du haut ? (grands écrans seulement)
+  const estCollee = () => getComputedStyle(frise).position === "sticky"
+    && frise.getBoundingClientRect().top <= parseFloat(getComputedStyle(frise).top) + 1;
+
   piste.addEventListener("pointerover", e => {
     const el = e.target.closest("[data-cible]");
     if (!el || e.pointerType !== "mouse" || el.dataset.cible === courant) return;
     courant = el.dataset.cible;
     marquer(courant);
     clearTimeout(attente);
+    // Tant que la frise n'est pas encore collée en haut, le survol ne fait que mettre en évidence :
+    // défiler la ferait remonter d'un coup et elle quitterait la souris. Le clic, lui, défile.
+    if (!estCollee()) return;
     attente = setTimeout(() => aller(courant), 160);
   });
   piste.addEventListener("pointerleave", () => { clearTimeout(attente); courant = null; marquer(null); });

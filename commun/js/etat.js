@@ -196,11 +196,14 @@
   /* Textes centrés dans une forme (bouton, pastille, étiquette) sur toutes les pages :
      leur contenu est entouré automatiquement d'un <span class="optique">. */
   const A_CENTRER = [
-    // (pas les boutons des barres : leur hauteur ne doit jamais bouger)
-    ".btn:not(.step-nav .btn):not(.topbar-contact)", ".cv-toggle-on", ".cv-toggle-off", ".tags span", ".skill-usages li span",
+    ".btn", ".cv-toggle-on", ".cv-toggle-off", ".tags span", ".skill-usages li span",
     ".certifs li", ".info-tags li", ".badge-bientot", ".pastille-lien",
-    ".intro-visual-link > span", ".step-dot", ".niveau", ".dot-warn", ".contact-close"
+    ".intro-visual-link > span", ".step-dot", ".niveau", ".dot-warn", ".contact-close",
+    ".cv-bulle", ".frise-nom"
   ].join(",");
+  // Boutons des barres : on recentre leur texte, mais leur hauteur ne doit jamais bouger
+  // (le texte garde l'interligne du bouton, voir .optique-fixe dans base.css)
+  const HAUTEUR_FIXE = ".step-nav .btn, .topbar-contact";
 
   function envelopper(racine) {
     racine.querySelectorAll(A_CENTRER).forEach(el => {
@@ -211,7 +214,7 @@
         (n.nodeType === 1 && n.tagName === "SPAN" && !n.querySelector("svg") && !n.classList.contains("dot-oeil")));
       if (!noeuds.length) return;
       const span = document.createElement("span");
-      span.className = "optique";
+      span.className = el.matches(HAUTEUR_FIXE) ? "optique optique-fixe" : "optique";
       noeuds[0].before(span);
       noeuds.forEach(n => span.appendChild(n));
     });
@@ -262,15 +265,26 @@
   };
 
   /* Icônes SVG dans un rond : on recale aussi leur centre de masse
-     (une coche ✓ penche à droite, un œil, une enveloppe…) */
-  const SVG_A_CENTRER = ".step-dot > svg, .dot-oeil > svg, .contact-ic > svg, .cv-toggle-on > svg, .page-info > svg";
+     (une coche ✓ penche à droite, un œil, une enveloppe, une lune…).
+     Icône seule dans sa forme : recentrée dans les deux sens.
+     Icône à côté d'un texte (pastille, bouton) : seulement en hauteur. */
+  const SVG_A_CENTRER = [
+    ".step-dot > svg", ".dot-oeil > svg", ".contact-ic > svg", ".cv-toggle-on > svg", ".page-info > svg",
+    ".theme-bouton > svg", ".topbar-contact > svg", ".btn > svg", ".pastille-lien > svg",
+    ".card-plier > svg", ".cv-rond-ic svg", ".lien-github > svg"
+  ].join(",");
   const cacheSvg = new Map();
+  // Même icône = même clé, qu'elle ait déjà reçu son décalage (style="…") ou non
+  const cleSvg = svg => svg.outerHTML.replace(/currentColor/g, "#000").replace(/\sstyle="[^"]*"/, "");
   function centrerSvg(svg) {
-    const source = svg.outerHTML.replace(/currentColor/g, "#000").replace(/style="[^"]*"/, "");
-    const appliquer = c => {
-      const b = svg.getBoundingClientRect();
+    const source = cleSvg(svg);
+    // (s : l'icône à décaler ; toutes les icônes identiques de la page reçoivent la même mesure)
+    const appliquer = (c, s = svg) => {
+      const b = s.getBoundingClientRect();
       if (!b.width) return;
-      svg.style.transform = `translate(${(-c.x * b.width).toFixed(2)}px, ${(-c.y * b.height).toFixed(2)}px)`;
+      const avecTexte = s.parentElement.textContent.trim().length > 0;
+      const x = avecTexte ? 0 : -c.x * b.width;
+      s.style.transform = `translate(${x.toFixed(2)}px, ${(-c.y * b.height).toFixed(2)}px)`;
     };
     if (cacheSvg.has(source)) {
       const c = cacheSvg.get(source);
@@ -296,11 +310,15 @@
       const c = masse ? { x: sx / masse / T - 0.5, y: sy / masse / T - 0.5 } : { x: 0, y: 0 };
       cacheSvg.set(source, c);
       document.querySelectorAll(SVG_A_CENTRER).forEach(s => {
-        if (s.outerHTML.replace(/currentColor/g, "#000").replace(/style="[^"]*"/, "") === source) appliquer(c);
+        if (cleSvg(s) === source) appliquer(c, s);
       });
     };
     const xml = source.includes("xmlns") ? source : source.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
-    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml.replace(/<svg([^>]*)>/, `<svg$1 width="${T}" height="${T}">`));
+    // (on remplace la taille éventuelle de l'icône : un attribut en double rendrait l'image illisible)
+    const aTaille = xml.replace(/<svg([^>]*)>/, (m, attrs) =>
+      `<svg${attrs.replace(/\s(width|height)="[^"]*"/g, "")} width="${T}" height="${T}">`);
+    img.onerror = () => cacheSvg.delete(source);
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(aTaille);
   }
   /* ---------- Fin du chargement ----------
      On attend que la page soit construite ET que les polices soient là
