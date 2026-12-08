@@ -41,8 +41,8 @@
       // Le profil est toujours complet ; seuls compétences, parcours et projets sont au choix
       contacts: p.contacts.filter(c => c.cv),
       site: (p.site || "").replace(/^https?:\/\//, "").replace(/\/$/, ""),
-      groupes: D.competences.map(g => ({ ...g, items: g.items.filter(on) })).filter(g => g.items.length),
-      certifs: D.certifications || [],
+      groupes: D.competences.filter(g => !g.certif).map(g => ({ ...g, items: g.items.filter(on) })).filter(g => g.items.length),
+      certifs: D.competences.filter(g => g.certif).flatMap(g => g.items.filter(on)).map(c => c.name),
       langues: p.langues,
       loisirs: p.loisirs,
       xps: D.experiences.filter(on),

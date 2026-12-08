@@ -1,31 +1,53 @@
-/* PAGE COMPÉTENCES : une liste avec des lignes de séparation, sans boîtes */
+/* PAGE COMPÉTENCES : une liste compacte avec des lignes de séparation, sans boîtes */
 
-/* Un groupe : son nom à gauche, ses compétences à droite */
+/* Un groupe : son en-tête à gauche (reste visible), ses compétences à droite */
 .skill-group {
   display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--e-5);
   padding: var(--e-5) 0; border-top: 1px solid var(--line);
 }
 .skill-group:last-child { border-bottom: 1px solid var(--line); }
+.skill-group-head { position: sticky; top: calc(var(--topbar-h) + var(--e-4)); align-self: start; display: grid; gap: var(--e-2); }
 .skill-group-title { font: 600 20px/1.3 var(--titres); color: var(--ink); }
+.skill-group-compte { font-size: 14px; color: var(--muted); }
+.skill-group-compte strong { color: var(--ink); font-weight: 600; }
+.skill-group-actions { display: flex; gap: var(--e-3); }
+.skill-group-actions button {
+  padding: 0; border: 0; background: none; font: inherit; font-size: 14px; color: var(--ink); cursor: pointer;
+  text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px;
+}
+.skill-group-actions button:hover { color: var(--accent); text-decoration-color: var(--accent); }
+.skill-group-actions button:disabled { color: var(--muted); text-decoration: none; cursor: default; opacity: .6; }
 
-.skill-list { list-style: none; margin: 0; padding: 0; }
+/* Les compétences : plusieurs par ligne ; une compétence ouverte prend toute la largeur */
+.skill-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); column-gap: var(--e-5); }
 .skill {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--e-4); align-items: start;
-  padding: var(--e-4) 0;
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--e-3); align-items: start;
+  padding: var(--e-3) 0; border-top: 1px dashed var(--line);
   scroll-margin-top: calc(var(--topbar-h) + 20px);
 }
-.skill:first-child { padding-top: 0; }
-.skill + .skill { border-top: 1px dashed var(--line); }
-.skill:last-child { padding-bottom: 0; }
+.skill.is-ouvert { grid-column: 1 / -1; }
 
-.skill-nom { font: 600 18px/1.3 var(--titres); transition: color .2s ease; }
-.skill:not(:has(input:checked)) .skill-nom { color: var(--muted); }
-.skill-desc { margin-top: var(--e-1); color: var(--muted); font-size: 15px; max-width: 62ch; }
+.skill-nom {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--e-2); align-items: start;
+  width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left;
+}
+button.skill-nom { cursor: pointer; }
+.skill-nom-texte { font: 600 17px/1.3 var(--titres); color: var(--ink); transition: color .2s ease; }
+.skill-compte { grid-column: 1; font-size: 13px; color: var(--muted); margin-top: 2px; }
+.skill-nom svg { grid-row: 1; grid-column: 2; width: 16px; height: 16px; margin-top: 3px; color: var(--muted); transition: transform .2s var(--ease); }
+button.skill-nom:hover .skill-nom-texte, button.skill-nom:hover svg { color: var(--accent); }
+.skill-nom[aria-expanded="true"] svg { transform: rotate(180deg); }
+button.skill-nom:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+
+/* Pas sur le CV : en retrait */
+.skill:not(:has(input:checked)) .skill-nom-texte { color: var(--muted); font-weight: 500; }
+.skill:not(:has(input:checked)) .skill-compte { opacity: .7; }
+
+.skill-detail { grid-column: 2; padding-top: var(--e-2); }
+.skill-desc { color: var(--muted); font-size: 15px; max-width: 62ch; }
 .skill-usages { margin-top: var(--e-2); font-size: 14px; color: var(--muted); }
 .skill-usages a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .skill-usages a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-
-.certifs { margin: 0; font-size: 16px; padding-top: 2px; }
 
 /* ---------- La case à cocher : ajout au CV ----------
    Une vraie case de liste : vide = pas sur le CV, cochée en accent = sur le CV */
@@ -45,5 +67,8 @@
 .cv-case .cv-bulle { left: -6px; bottom: calc(100% + 8px); }
 
 @media (max-width: 760px) {
-  .skill-group { grid-template-columns: minmax(0, 1fr); gap: var(--e-4); }
+  .skill-group { grid-template-columns: minmax(0, 1fr); gap: var(--e-3); }
+  .skill-group-head { position: static; grid-template-columns: 1fr auto; align-items: baseline; }
+  .skill-group-compte { grid-column: 1; }
+  .skill-group-actions { grid-column: 2; grid-row: 1 / 3; align-self: center; }
 }

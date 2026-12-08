@@ -139,6 +139,8 @@
       ok = decoderAncien(params.get("c"));
     }
     if (ok) CV.save();
+    // Liens envoyés quand les certifications n'étaient pas au choix : on les remet
+    if (ok && ![...state.sel].some(id => id.startsWith("c-"))) DEFAULT_ON.forEach(id => id.startsWith("c-") && state.sel.add(id));
     return ok;
   };
 

@@ -81,18 +81,8 @@ CV_DATA.competences = [
         usages: ["p-robot", "f-bac"]
       },
       {
-        id: "s-c", name: "C", on: false,
-        desc: "Étudié en formation.",
-        usages: ["f-bts"]
-      },
-      {
-        id: "s-java", name: "Java", on: false,
-        desc: "Étudié en formation.",
-        usages: ["f-bts"]
-      },
-      {
-        id: "s-windev", name: "Windev", on: false,
-        desc: "Étudié en formation.",
+        id: "s-c", name: "C, Java, Windev", on: false,
+        desc: "Vus en cours au BTS SIO.",
         usages: ["f-bts"]
       }
     ]
@@ -110,11 +100,6 @@ CV_DATA.competences = [
         id: "s-rgpd", name: "RGPD", on: true,
         desc: "Vu au BTS, avec les recommandations de l'ANSSI et de la CNIL.",
         usages: ["f-bts"]
-      },
-      {
-        id: "s-osint", name: "OSINT", on: true,
-        desc: "Recherche d'informations en sources ouvertes.",
-        usages: []
       }
     ]
   },
@@ -160,12 +145,21 @@ CV_DATA.competences = [
       },
       {
         id: "s-libre", name: "Microsoft Office, LibreOffice, OpenOffice", on: false,
-        desc: "",
+        desc: "Bureautique avancée et outils collaboratifs pendant la mention complémentaire.",
         usages: ["f-mc"]
       }
     ]
+  },
+  {
+    /* certif: true -> bloc « Certifications » à part sur le CV */
+    id: "g-certif",
+    label: "Certifications",
+    certif: true,
+    items: [
+      { id: "c-cisco", name: "Cisco", on: true, desc: "", usages: [] },
+      { id: "c-pix", name: "Pix", on: true, desc: "", usages: [] },
+      { id: "c-anssi", name: "ANSSI", on: true, desc: "", usages: [] },
+      { id: "c-cnil", name: "CNIL", on: true, desc: "", usages: [] }
+    ]
   }
 ];
-
-/* Certifications : toujours sur le CV */
-CV_DATA.certifications = ["Cisco", "Pix", "ANSSI", "CNIL"];
