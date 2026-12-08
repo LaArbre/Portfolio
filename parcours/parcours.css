@@ -1,4 +1,146 @@
 /* PAGE PARCOURS */
 
-.card-bullets { margin: var(--e-3) 0 0; padding-left: var(--e-4); color: var(--muted); font-size: 14px; }
-.card-bullets li + li { margin-top: 2px; }
+/* Une couleur par type d'activité (frise, légende, cartes) */
+:root {
+  --c-etude: var(--accent);
+  --c-stage: #2f63a3;
+  --c-emploi: #7a7468;
+}
+:root:not([data-theme="light"]) {
+  --c-stage: #86ade6;
+  --c-emploi: #9d978c;
+}
+.type-etude { --c: var(--c-etude); }
+.type-stage { --c: var(--c-stage); }
+.type-emploi { --c: var(--c-emploi); }
+
+/* ---------- 1. La frise ---------- */
+.frise { margin-bottom: var(--e-6); }
+/* Grands écrans : elle reste en haut pendant qu'on lit le détail */
+@media (min-width: 641px) {
+  .frise {
+    position: sticky; top: var(--topbar-h); z-index: 12;
+    padding: var(--e-3) 0 var(--e-2);
+    background: var(--verre);
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+}
+.frise-defile { overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+.frise-piste { position: relative; min-width: 100%; }
+
+/* La ligne, en tronçons */
+.frise-ligne {
+  position: absolute; top: calc(var(--ligne-y) - 2px); height: 4px;
+  background: var(--c);
+}
+.frise-ligne.frise-vide { top: calc(var(--ligne-y) - 1px); height: 2px; background: var(--line); }
+/* Entre deux cercles écartés sans rien qui continue : cache la couleur dessous, garde le trait neutre */
+.frise-ligne.frise-joint {
+  top: calc(var(--ligne-y) - 2px); height: 4px;
+  background: linear-gradient(var(--line), var(--line)) center / 100% 2px no-repeat, var(--bg);
+}
+/* À venir : la ligne s'efface en pointillés */
+.frise-ligne.is-amorce {
+  background: repeating-linear-gradient(90deg, var(--c) 0 6px, transparent 6px 11px);
+}
+
+/* Début et fin : des cercles */
+.frise-cercle {
+  position: absolute; top: calc(var(--ligne-y) - 7px); width: 14px; height: 14px; margin-left: -7px;
+  border-radius: 50%; border: 2.5px solid var(--c); background: var(--bg);
+  transition: transform .15s ease, background .15s ease;
+}
+
+/* Les noms : au-dessus pour les études, en dessous pour le reste */
+.frise-nom {
+  position: absolute; height: 22px; padding: 0 4px; margin: 0;
+  border: 0; background: none; cursor: pointer; white-space: nowrap;
+  font: 500 13px/22px var(--font); color: var(--c); border-radius: 4px;
+}
+.frise-nom.is-haut { font: 600 14px/22px var(--serif); }
+.frise-nom:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Élément survolé : son nom, ses cercles et sa ligne ressortent */
+.frise-nom.is-actif { background: color-mix(in srgb, var(--c) 16%, transparent); }
+.frise-cercle.is-actif { transform: scale(1.3); background: var(--c); }
+.frise-ligne.is-actif { box-shadow: 0 0 0 2px color-mix(in srgb, var(--c) 30%, transparent); }
+
+.frise-legende {
+  display: flex; flex-wrap: wrap; gap: var(--e-1) var(--e-4); margin-top: var(--e-1);
+  font-size: 12px; color: var(--muted);
+}
+.frise-legende > span { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ---------- 2. Le détail ---------- */
+.type-point { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+
+/* Une carte : [flèche] [titre / type · lieu] [date / ajout au CV] */
+.carte-parcours { display: block; }
+.carte-tete {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start;
+  gap: var(--e-1) var(--e-3); cursor: pointer;
+}
+.carte-titres { padding-top: 4px; }
+.carte-meta {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px var(--e-3);
+  margin: var(--e-1) 0 0; font-size: 14px;
+}
+.carte-meta .card-sub { margin: 0; }
+.type { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; color: var(--c); }
+.carte-droite { display: flex; flex-direction: column; align-items: flex-end; gap: var(--e-2); padding-top: 6px; }
+
+/* La flèche : en premier, dans un rond discret */
+.card-plier {
+  display: grid; place-items: center; width: 32px; height: 32px;
+  border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--muted); cursor: pointer;
+  transition: background .15s ease, color .15s ease, border-color .15s ease;
+}
+.carte-tete:hover .card-plier { color: var(--ink); border-color: var(--muted); }
+.card-plier:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.card-plier svg { transition: transform .25s var(--ease); }
+.card.is-ouvert .card-plier { background: var(--surface-2); color: var(--ink); }
+.card.is-ouvert .card-plier svg { transform: rotate(180deg); }
+
+/* Le détail caché, aligné sous le titre */
+.card-cache { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s var(--ease); }
+.card-cache > div { overflow: hidden; min-height: 0; }
+.card.is-ouvert .card-cache { grid-template-rows: 1fr; }
+.card.sans-anim .card-cache { transition: none; }
+.carte-detail {
+  margin: var(--e-4) 0 0 calc(32px + var(--e-3)); padding-top: var(--e-4);
+  border-top: 1px solid var(--line); max-width: 68ch;
+}
+.detail-texte { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink); }
+.detail-section { margin-top: var(--e-4); }
+.detail-titre { margin: 0 0 var(--e-1); font: 600 14px/1.4 var(--font); color: var(--ink); }
+.detail-points { margin: 0; padding-left: var(--e-4); color: var(--muted); font-size: 14px; line-height: 1.55; }
+.detail-points li + li { margin-top: 6px; }
+.detail-points strong { color: var(--ink); font-weight: 600; }
+/* Rond GitHub dans la ligne, entre le grand titre et les deux-points */
+.lien-github {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; margin: -4px 0 -4px 4px;
+  vertical-align: middle; border-radius: 50%;
+  background: var(--surface-2); border: 1px solid var(--line); color: var(--ink);
+  transition: color .15s ease, border-color .15s ease, background .15s ease;
+}
+.lien-github svg { width: 14px; height: 14px; }
+.lien-github:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.lien-github:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.detail-liens { display: flex; flex-wrap: wrap; gap: var(--e-2) var(--e-4); margin: var(--e-4) 0 0; font-size: 14px; }
+.detail-lien { color: var(--accent); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+.detail-lien:hover { text-decoration-color: var(--accent); }
+.carte-detail .tags { margin-top: var(--e-4); }
+@media (prefers-reduced-motion: reduce) {
+  .card-cache, .card-plier svg { transition: none; }
+}
+
+@media (max-width: 640px) {
+  .carte-tete { grid-template-columns: auto minmax(0, 1fr); }
+  .carte-droite { grid-column: 2; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; padding-top: 0; }
+  .carte-detail { margin-left: 0; }
+}
+
+/* La carte s'arrête sous le bandeau et sous la frise collée */
+.cards .card { scroll-margin-top: calc(var(--topbar-h) + var(--h-frise, 0px) + var(--e-4)); }
+.card.is-vise { animation: cible 1.8s ease-out; }

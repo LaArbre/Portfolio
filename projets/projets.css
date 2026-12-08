@@ -13,9 +13,3 @@
   display: flex; justify-content: space-between; align-items: center; gap: var(--e-2);
 }
 
-/* Lien GitHub : gabarit .pastille, comme "Sur le CV" */
-.pastille-lien {
-  border: 1px solid var(--line); color: var(--muted); text-decoration: none;
-  transition: color .15s ease, border-color .15s ease;
-}
-.pastille-lien:hover { color: var(--accent); border-color: var(--accent); }

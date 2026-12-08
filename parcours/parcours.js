@@ -1,5 +1,16 @@
 /* =========================================================
-   PAGE PARCOURS : expériences (stages) et formation
+   PAGE PARCOURS
+   1. La frise : une seule ligne dans le temps, colorée selon
+      l'activité. Études au-dessus, stages et emplois en dessous.
+      Un cercle au début et à la fin de chaque élément.
+      Les longueurs sont représentatives, pas à l'échelle :
+      une longue période reste plus longue, sans écraser les
+      stages de quelques semaines.
+   2. Le détail : les mêmes éléments, dans le même ordre
+      (ce qui commence avant est avant). Survoler un élément de
+      la frise fait défiler le détail jusqu'à lui.
+   Positions posées en JS (el.style) : la politique de sécurité
+   du site interdit les attributs style="" dans le HTML.
    ========================================================= */
 (() => {
   "use strict";
@@ -8,19 +19,309 @@
   const { experiences, formations } = window.CV_DATA;
   const { esc } = CV;
 
-  document.getElementById("contenu-etape").innerHTML = [
-    CV.bloc("Expériences", "Stages en entreprise, du plus récent au plus ancien.",
-      `<div class="cards">${experiences.map(x => CV.carte(x.id, `
-        <div class="card-top"><strong class="titre-carte">${esc(x.role)}</strong><span class="date">${esc(x.date)}</span></div>
-        <div class="card-sub">${esc(x.company)}</div>
-        <ul class="card-bullets">${x.bullets.map(b => `<li>${esc(b)}</li>`).join("")}</ul>
-        <div class="tags">${x.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>`)).join("")}</div>`),
+  const NOMS = { etude: "Formation", stage: "Stage", emploi: "Emploi" };
 
-    CV.bloc("Formation", "",
-      `<div class="cards">${formations.map(f => CV.carte(f.id, `
-        <div class="card-top"><strong class="titre-carte">${esc(f.title)}</strong><span class="date">${esc(f.date)}</span></div>
-        <div class="card-sub">${esc(f.school)}</div>`)).join("")}</div>`)
-  ].join("");
+  /* ---------- Les éléments, dans l'ordre du temps ---------- */
+  const mois = s => { const [a, m] = s.split("-").map(Number); return a * 12 + m - 1; };
+  const elements = [
+    ...formations.map(f => ({ ...f, type: "etude" })),
+    ...experiences
+  ]
+    .filter(e => e.periodes && e.periodes.length)
+    .map(e => ({
+      ...e,
+      // [début, fin[ en mois ; une fin "null" (à venir) devient une courte amorce
+      spans: e.periodes.map(([d, f]) => [mois(d), f ? mois(f) + 1 : mois(d) + 3, !f])
+    }))
+    .sort((a, b) => a.spans[0][0] - b.spans[0][0] || (a.type === "etude" ? -1 : 1));
+
+  /* ---------- Le détail : les cartes ---------- */
+  const DETAILS = window.CV_DATA.details || {};
+
+  // Le détail caché, en deux temps : ce qu'est l'endroit, puis les grands titres
+  const detail = e => {
+    const d = DETAILS[e.id] || { points: (e.bullets || []).map(b => [b, ""]) };
+    // Rond GitHub, posé juste après le grand titre, avant les deux-points
+    const github = (url, titre) =>
+      `<a class="lien-github" href="${esc(url)}" target="_blank" rel="noopener" aria-label="Voir le code sur GitHub : ${esc(titre)}" title="Voir le code sur GitHub">${CV.iconeGithub}</a>`;
+    const lien = l => l.url.startsWith("#")
+      ? `<a class="detail-lien" href="${esc(l.url)}" data-vers="${esc(l.url.slice(1))}">${esc(l.texte)}</a>`
+      : `<a class="detail-lien" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.texte)} <span aria-hidden="true">↗</span></a>`;
+    return `
+      ${d.texte ? `<p class="detail-texte">${esc(d.texte)}</p>` : ""}
+      ${d.points?.length ? `
+        <div class="detail-section">
+          ${d.titre ? `<h3 class="detail-titre">${esc(d.titre)}</h3>` : ""}
+          <ul class="detail-points">${d.points.map(([t, l, git]) =>
+            `<li>${l ? `<strong>${esc(t)}</strong>${git ? ` ${github(git, t)}` : ""} : ${esc(l)}` : esc(t)}</li>`).join("")}</ul>
+        </div>` : ""}
+      ${d.liens?.length ? `<p class="detail-liens">${d.liens.map(lien).join("")}</p>` : ""}
+      ${e.tags?.length ? `<div class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}`;
+  };
+
+  // Une carte : la flèche d'abord, le titre et le lieu, puis la date et l'ajout au CV à droite
+  const carte = e => {
+    const titre = e.type === "etude" ? e.title : e.role;
+    const lieu = e.type === "etude" ? e.school : e.company;
+    return `
+    <article class="card boite carte-parcours type-${e.type}" id="${e.id}">
+      <div class="carte-tete">
+        <button type="button" class="card-plier" aria-expanded="false" aria-controls="${e.id}-detail"
+          aria-label="Voir le détail : ${esc(e.court)}" title="Voir le détail">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="carte-titres">
+          <strong class="titre-carte">${esc(titre)}</strong>
+          <p class="carte-meta">
+            <span class="type"><span class="type-point" aria-hidden="true"></span>${NOMS[e.type]}</span>
+            <span class="card-sub">${esc(lieu)}</span>
+          </p>
+        </div>
+        <div class="carte-droite">
+          <span class="date">${esc(e.date)}</span>
+          ${CV.interrupteur(e.id)}
+        </div>
+      </div>
+      <div class="card-cache" id="${e.id}-detail" inert>
+        <div><div class="carte-detail">${detail(e)}</div></div>
+      </div>
+    </article>`;
+  };
+
+  const tactile = !matchMedia("(hover: hover)").matches;
+
+  document.getElementById("contenu-etape").innerHTML = `
+    <section class="frise" aria-label="Frise du parcours">
+      <div class="frise-defile"><div class="frise-piste"></div></div>
+      <p class="frise-legende">
+        <span><span class="type-point type-etude" aria-hidden="true"></span>Formation</span>
+        <span><span class="type-point type-stage" aria-hidden="true"></span>Stage</span>
+        <span><span class="type-point type-emploi" aria-hidden="true"></span>Emploi</span>
+      </p>
+    </section>
+    ${CV.bloc("Le détail", tactile
+      ? "Touchez un élément de la frise pour le retrouver ici."
+      : "Survolez un élément de la frise pour le retrouver ici.",
+      `<div class="cards">${elements.map(carte).join("")}</div>`)}`;
+
+  /* ---------- La frise ---------- */
+  const frise = document.querySelector(".frise");
+  const defile = frise.querySelector(".frise-defile");
+  const piste = frise.querySelector(".frise-piste");
+
+  // Tous les débuts et fins, triés : chaque intervalle entre deux devient un tronçon
+  const bornes = [...new Set(elements.flatMap(e => e.spans.flatMap(([d, f]) => [d, f])))].sort((a, b) => a - b);
+
+  // Qui est actif sur un tronçon ? Un stage ou un emploi passe devant les études (la ligne prend sa couleur)
+  const PRIORITE = { stage: 3, emploi: 2, etude: 1 };
+  const troncons = bornes.slice(0, -1).map((d, i) => {
+    const f = bornes[i + 1];
+    const qui = elements
+      .filter(e => e.spans.some(([a, b]) => a < f && b > d))
+      .sort((a, b) => PRIORITE[b.type] - PRIORITE[a.type])[0];
+    const amorce = !!qui && qui.spans.some(([a, b, ouvert]) => ouvert && a < f && b > d);
+    return { d, f, qui, amorce };
+  });
+
+  // Longueur représentative : grandit avec la durée, mais en douceur (racine carrée).
+  // Les creux entre deux activités sont plus resserrés.
+  const poids = t => (t.qui ? 26 + 20 * Math.sqrt(t.f - t.d) : 10 + 6 * Math.sqrt(t.f - t.d));
+  const MARGE = 44;
+  const H = 24; // hauteur d'une rangée de noms
+
+  const creer = (cls, gauche, largeur, attrs = {}) => {
+    const el = document.createElement(attrs.bouton ? "button" : "span");
+    el.className = cls;
+    if (attrs.bouton) el.type = "button";
+    if (attrs.cible) el.dataset.cible = attrs.cible;
+    if (attrs.label) el.setAttribute("aria-label", attrs.label);
+    if (attrs.texte) el.textContent = attrs.texte;
+    el.style.left = `${gauche}px`;
+    if (largeur != null) el.style.width = `${largeur}px`;
+    piste.append(el);
+    return el;
+  };
+
+  // Largeur minimale d'un tronçon : deux cercles doivent tenir côte à côte
+  const minimum = t => (t.qui ? 34 : 18);
+  // Facteur d'échelle pour remplir la largeur disponible, chaque tronçon gardant son minimum.
+  // Si même au minimum ça ne tient pas (petit écran), la frise défile de côté.
+  const largeurs = dispo => {
+    const avec = k => troncons.map(t => Math.max(minimum(t), poids(t) * k));
+    let bas = 0, haut = 10;
+    for (let i = 0; i < 40; i++) {
+      const k = (bas + haut) / 2;
+      if (avec(k).reduce((s, w) => s + w, 0) > dispo) haut = k; else bas = k;
+    }
+    return avec(bas);
+  };
+
+  const dessiner = () => {
+    const w = largeurs(defile.clientWidth - 2 * MARGE);
+    const x = {};
+    let pos = MARGE;
+    bornes.forEach((b, i) => { x[b] = pos; if (i < troncons.length) pos += w[i]; });
+    const largeur = pos + MARGE;
+
+    piste.replaceChildren();
+    piste.style.width = `${largeur}px`;
+
+    // La ligne : gris avant, entre et après les activités ; couleur de l'activité sinon
+    creer("frise-ligne frise-vide", 0, x[bornes[0]]);
+    troncons.forEach(t => t.qui
+      ? creer(`frise-ligne type-${t.qui.type}${t.amorce ? " is-amorce" : ""}`, x[t.d], x[t.f] - x[t.d], { cible: t.qui.id })
+      : creer("frise-ligne frise-vide", x[t.d], x[t.f] - x[t.d]));
+    if (!troncons.at(-1)?.amorce) creer("frise-ligne frise-vide", pos, MARGE);
+
+    // Cercles : début et fin de chaque période (pas de fin pour ce qui est à venir)
+    // Plusieurs cercles à la même date : écartés un peu, les fins à gauche, les débuts à droite
+    const cercles = {};
+    elements.forEach(e => e.spans.forEach(([d, f, ouvert]) => {
+      (cercles[d] ??= []).push({ e, fin: false });
+      if (!ouvert) (cercles[f] ??= []).push({ e, fin: true });
+    }));
+    const ECART = 17; // cercle de 14px + 3px d'air
+    const places = Object.entries(cercles).map(([b, liste]) => {
+      b = Number(b);
+      liste.sort((a, c) => c.fin - a.fin);
+      const decale = i => x[b] + (i - (liste.length - 1) / 2) * ECART;
+      // Entre deux cercles écartés, la ligne n'appartient ni à ce qui finit ni à ce qui commence :
+      // elle prend la couleur de ce qui continue à travers cette date (le BTS entre deux stages),
+      // sinon elle reste neutre.
+      if (liste.length > 1) {
+        const continue_ = elements
+          .filter(e => e.spans.some(([a, f]) => a < b && f > b))
+          .sort((a, c) => PRIORITE[c.type] - PRIORITE[a.type])[0];
+        const g = decale(0), d = decale(liste.length - 1);
+        if (continue_) creer(`frise-ligne type-${continue_.type}`, g, d - g, { cible: continue_.id });
+        else creer("frise-ligne frise-vide frise-joint", g, d - g);
+      }
+      return liste.map((c, i) => [c, decale(i)]);
+    });
+    places.flat().forEach(([c, gauche]) => creer(`frise-cercle type-${c.e.type}`, gauche, null, { cible: c.e.id }));
+
+    // Noms : un par étude (sur toute sa durée), un par période pour le reste
+    const noms = elements.flatMap(e => e.type === "etude"
+      ? [{ e, centre: (x[e.spans[0][0]] + x[e.spans.at(-1)[1]]) / 2, haut: true }]
+      : e.spans.map(([d, f]) => ({ e, centre: (x[d] + x[f]) / 2, haut: false })));
+    noms.forEach(n => {
+      n.el = creer(`frise-nom ${n.haut ? "is-haut" : "is-bas"} type-${n.e.type}`, 0, null, {
+        bouton: true, cible: n.e.id, texte: n.e.court,
+        label: `${NOMS[n.e.type]} : ${n.e.court}, ${n.e.date}`
+      });
+    });
+
+    // Rangées : un nom qui chevaucherait le précédent descend (ou monte) d'une rangée
+    const fins = { haut: [], bas: [] };
+    noms.forEach(n => {
+      const l = n.el.offsetWidth;
+      const gauche = Math.min(Math.max(n.centre - l / 2, 4), largeur - l - 4);
+      const cote = n.haut ? "haut" : "bas";
+      let r = fins[cote].findIndex(fin => fin + 10 <= gauche);
+      if (r === -1) { r = fins[cote].length; fins[cote].push(0); }
+      fins[cote][r] = gauche + l;
+      n.el.style.left = `${gauche}px`;
+      n.rangee = r;
+    });
+    const ligneY = Math.max(1, fins.haut.length) * H + 10;
+    piste.style.height = `${ligneY + 12 + Math.max(1, fins.bas.length) * H}px`;
+    piste.style.setProperty("--ligne-y", `${ligneY}px`);
+    noms.forEach(n => {
+      n.el.style.top = n.haut ? `${ligneY - 14 - (n.rangee + 1) * H + 4}px` : `${ligneY + 12 + n.rangee * H}px`;
+    });
+
+    // Frise collée en haut (grands écrans) : les cartes s'arrêtent juste dessous
+    const collee = getComputedStyle(frise).position === "sticky";
+    document.documentElement.style.setProperty("--h-frise", collee ? `${frise.offsetHeight}px` : "0px");
+    if (courant) marquer(courant);
+  };
+
+  /* ---------- Survol de la frise -> le détail défile ---------- */
+  const reduit = matchMedia("(prefers-reduced-motion: reduce)");
+  let attente = 0;
+  let courant = null;
+
+  const marquer = id => {
+    piste.querySelectorAll(".is-actif").forEach(el => el.classList.remove("is-actif"));
+    if (id) piste.querySelectorAll(`[data-cible="${id}"]`).forEach(el => el.classList.add("is-actif"));
+  };
+
+  /* ---------- Cartes dépliables : détail caché, la carte visée s'ouvre ---------- */
+  const ouvrir = (carte, ouvert) => {
+    const bouton = carte.querySelector(".card-plier");
+    if (!bouton) return;
+    carte.classList.toggle("is-ouvert", ouvert);
+    bouton.setAttribute("aria-expanded", String(ouvert));
+    const nom = bouton.getAttribute("aria-label").split(" : ")[1];
+    bouton.setAttribute("aria-label", `${ouvert ? "Masquer" : "Voir"} le détail : ${nom}`);
+    bouton.title = ouvert ? "Masquer le détail" : "Voir le détail";
+    carte.querySelector(".card-cache").inert = !ouvert;
+  };
+  document.querySelector(".cards").addEventListener("click", e => {
+    // Lien vers une autre carte (ex. les stages du BTS) : on y va et on l'ouvre
+    const vers = e.target.closest("[data-vers]");
+    if (vers) { e.preventDefault(); aller(vers.dataset.vers); return; }
+    // La flèche, mais aussi tout le haut de la carte (sauf l'ajout au CV)
+    const tete = e.target.closest(".carte-tete");
+    if (!tete || e.target.closest(".cv-toggle")) return;
+    const carte = tete.closest(".card");
+    ouvrir(carte, !carte.classList.contains("is-ouvert"));
+    carte.dataset.parMain = "1"; // ouverte ou fermée à la main : la frise n'y touche plus
+  });
+  let ouverteParFrise = null;
+
+  const aller = id => {
+    const carteCible = document.getElementById(id);
+    if (!carteCible) return;
+    // La carte visée s'ouvre ; celle que la frise avait ouverte avant se referme
+    // (sans animation : sinon la page bouge pendant le défilement et on s'arrête au mauvais endroit)
+    if (ouverteParFrise && ouverteParFrise !== carteCible && !ouverteParFrise.dataset.parMain) {
+      ouverteParFrise.classList.add("sans-anim");
+      ouvrir(ouverteParFrise, false);
+      void ouverteParFrise.offsetHeight;
+      ouverteParFrise.classList.remove("sans-anim");
+    }
+    if (!carteCible.dataset.parMain || !carteCible.classList.contains("is-ouvert")) {
+      delete carteCible.dataset.parMain;
+      ouvrir(carteCible, true);
+      ouverteParFrise = carteCible;
+    }
+    carteCible.scrollIntoView({ block: "start", behavior: reduit.matches ? "auto" : "smooth" });
+    document.querySelectorAll(".card.is-vise").forEach(c => c.classList.remove("is-vise"));
+    void carteCible.offsetWidth; // relance l'animation si on revient sur la même carte
+    carteCible.classList.add("is-vise");
+  };
+
+  // Souris : petit délai, pour ne pas faire défiler la page quand on ne fait que traverser la frise
+  piste.addEventListener("pointerover", e => {
+    const el = e.target.closest("[data-cible]");
+    if (!el || e.pointerType !== "mouse" || el.dataset.cible === courant) return;
+    courant = el.dataset.cible;
+    marquer(courant);
+    clearTimeout(attente);
+    attente = setTimeout(() => aller(courant), 160);
+  });
+  piste.addEventListener("pointerleave", () => { clearTimeout(attente); courant = null; marquer(null); });
+  // Toucher, clic, clavier : tout de suite
+  piste.addEventListener("click", e => {
+    const el = e.target.closest("[data-cible]");
+    if (!el) return;
+    clearTimeout(attente);
+    courant = el.dataset.cible;
+    marquer(courant);
+    aller(courant);
+  });
+  piste.addEventListener("focusin", e => { const el = e.target.closest(".frise-nom"); if (el) marquer(el.dataset.cible); });
+  piste.addEventListener("focusout", () => marquer(courant));
+
+  dessiner();
+  document.fonts.ready.then(dessiner);
+  let image = 0;
+  new ResizeObserver(() => { cancelAnimationFrame(image); image = requestAnimationFrame(dessiner); }).observe(defile);
+
+  // Lien direct vers un élément (ex. #x-jgsi) : sa carte arrive ouverte
+  const viseeParLien = location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  if (viseeParLien?.classList.contains("card")) { ouvrir(viseeParLien, true); ouverteParFrise = viseeParLien; }
 
   CV.demarrerEtape();
 })();
