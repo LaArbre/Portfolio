@@ -97,7 +97,7 @@
           <div class="cv-projects">
           ${projs.map(pr => `
             <div class="cv-project" data-cv="${pr.id}">
-              <strong>${esc(pr.title)}</strong> <span class="cv-stack">${esc(pr.stack)}</span>
+              <strong>${esc(pr.title)}</strong> <span class="cv-stack">${esc(pr.stack.split("·").map(t => t.trim()).join(", "))}</span>
               ${state.details ? `<p>${esc(pr.desc)}</p>` : ""}
             </div>`).join("")}
           </div>

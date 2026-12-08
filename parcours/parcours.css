@@ -58,7 +58,7 @@
   border: 0; background: none; cursor: pointer; white-space: nowrap;
   font: 500 13px/22px var(--font); color: var(--c); border-radius: 4px;
 }
-.frise-nom.is-haut { font: 600 14px/22px var(--serif); }
+.frise-nom.is-haut { font: 600 14px/22px var(--titres); }
 .frise-nom:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 /* Élément survolé : son nom, ses cercles et sa ligne ressortent */
@@ -170,6 +170,3 @@
 .cards .card { scroll-margin-top: calc(var(--topbar-h) + var(--h-frise, 0px) + var(--e-4)); }
 .card.is-vise { animation: cible 1.8s ease-out; }
 
-/* Sans phrase d'intro, le titre n'a plus besoin d'autant d'air : la frise remonte */
-.step-head { margin-bottom: var(--e-5); }
-.step-head h1 { margin-top: 0; }

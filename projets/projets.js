@@ -12,7 +12,7 @@
   const CV = window.CV;
   const { esc, state } = CV;
 
-  const ORIGINES = { perso: "Perso", ecole: "École", stage: "Stage", contribution: "Contribution" };
+  const ORIGINES = { contribution: "Contribution" };
   const PLUS = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
   const FLECHE = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
@@ -29,8 +29,15 @@
       <span class="cv-coin-pli" aria-hidden="true"><span class="ic-plus">${PLUS}</span><span class="ic-check">${CV.CHECK}</span></span>
     </label>`;
 
-  // « Stage · TechAlchemy · Févr. 2026 »
-  const meta = pr => [ORIGINES[pr.origine], pr.lieu, pr.year].filter(Boolean).map(esc).join(" · ");
+  // « Stage chez TechAlchemy, févr. 2026 », « Projet perso, juin 2025 »
+  const meta = pr => {
+    const origine = pr.origine === "stage" ? `Stage${pr.lieu ? ` chez ${pr.lieu}` : ""}`
+      : pr.origine === "ecole" ? `Projet d'école${pr.lieu ? ` (${pr.lieu})` : ""}`
+      : pr.origine === "perso" ? "Projet perso"
+      : ORIGINES[pr.origine] || "";
+    const date = pr.year ? pr.year.charAt(0).toLowerCase() + pr.year.slice(1) : "";
+    return esc([origine, date].filter(Boolean).join(", "));
+  };
 
   // Ligne du dépôt : le vrai nom (« laarbre/AgentNLU »), en police à chasse fixe
   const depot = pr => {

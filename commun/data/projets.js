@@ -14,7 +14,7 @@
    origine : "perso", "ecole", "stage" ou "contribution" ;
              null = pas encore renseignée, aucun libellé n'est affiché.
    lieu    : (facultatif) où le projet a été fait, ex. "TechAlchemy" :
-             affiché après l'origine (« Stage · TechAlchemy »), sans lien.
+             affiché avec l'origine (« Stage chez TechAlchemy »), sans lien.
    image   : chemin d'une capture, ex. "commun/img/projets/pupsbot.webp" ;
              null = pas d'image, la carte s'affiche sans.
    ========================================================= */

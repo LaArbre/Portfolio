@@ -39,8 +39,8 @@
 
   /* Retrouver une expérience, une formation ou un projet par son id (pour les liens "Utilisé dans") */
   const index = {};
-  D.experiences.forEach(x => (index[x.id] = { label: x.company.split(" — ")[0], date: x.date, page: "parcours" }));
-  D.formations.forEach(x => (index[x.id] = { label: x.title.split(" — ")[0], date: x.date, page: "parcours" }));
+  D.experiences.forEach(x => (index[x.id] = { label: x.company.split(", ")[0], date: x.date, page: "parcours" }));
+  D.formations.forEach(x => (index[x.id] = { label: x.title.split(", ")[0], date: x.date, page: "parcours" }));
   D.projets.forEach(x => (index[x.id] = { label: x.title, date: x.year || "", page: "projets" }));
   CV.trouver = id => index[id];
 
@@ -271,7 +271,7 @@
   const SVG_A_CENTRER = [
     ".step-dot > svg", ".dot-oeil > svg", ".contact-ic > svg", ".cv-toggle-on > svg", ".page-info > svg",
     ".theme-bouton > svg", ".topbar-contact > svg", ".btn > svg", ".pastille-lien > svg",
-    ".card-plier > svg", ".cv-rond-ic svg", ".lien-github > svg"
+    ".card-plier > svg", ".cv-rond-ic svg", ".lien-github > svg", ".cv-case-boite > svg"
   ].join(",");
   const cacheSvg = new Map();
   // Même icône = même clé, qu'elle ait déjà reçu son décalage (style="…") ou non

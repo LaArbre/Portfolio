@@ -14,7 +14,7 @@
 /* Logo : le nom en toutes lettres, sans forme autour
    (pour ne pas ressembler à une bulle de l'étapier) */
 .brand {
-  font: 400 21px/1 var(--serif); letter-spacing: -.01em; color: var(--ink);
+  font: 400 21px/1 var(--titres); letter-spacing: -.02em; color: var(--ink);
   text-decoration: none; white-space: nowrap; border-radius: 4px;
 }
 .brand b { font-weight: 700; }

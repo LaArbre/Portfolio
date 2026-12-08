@@ -25,7 +25,7 @@
 
   topbar.classList.add("topbar");
   topbar.innerHTML = `
-    <a class="brand" href="${CV.urlAccueil}" aria-label="Accueil — ${esc(CV_DATA.profil.prenom)} ${esc(CV_DATA.profil.nom)}">
+    <a class="brand" href="${CV.urlAccueil}" aria-label="Accueil, ${esc(CV_DATA.profil.prenom)} ${esc(CV_DATA.profil.nom)}">
       <span class="brand-long">${esc(CV_DATA.profil.prenom)} <b>${esc(CV_DATA.profil.nom)}</b></span>
       <span class="brand-court" aria-hidden="true">${esc(CV_DATA.profil.prenom[0])}<b>${esc(CV_DATA.profil.nom[0])}</b></span>
     </a>

@@ -1,10 +1,10 @@
 /* PAGE PROFIL */
 
 /* Présentation */
-.presentation { margin-bottom: var(--e-7); padding-left: var(--e-5); border-left: 3px solid var(--accent); }
+.presentation { margin-bottom: var(--e-7); }
 /* "Disponible immédiatement" : un libellé discret, sans pastille */
 .dispo { margin-bottom: var(--e-3); color: var(--muted); }   /* libellé : .kicker */
-.quote { font: 400 20px/1.6 var(--serif); color: var(--ink); max-width: 62ch; }
+.quote { font: 400 20px/1.55 var(--font); color: var(--ink); max-width: 62ch; }
 
 /* "Vous cherchez plutôt…" */
 .radio-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--e-4); }
@@ -24,7 +24,7 @@
 
 /* Informations (non modifiables) */
 .infos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--e-4); }
-.info h2 { font: 600 18px var(--serif); margin-bottom: var(--e-4); }
+.info h2 { font: 600 18px var(--titres); margin-bottom: var(--e-4); }
 .info-list { margin: 0; display: grid; gap: var(--e-2); }
 .info-list div { display: flex; justify-content: space-between; gap: var(--e-4); padding-bottom: var(--e-2); border-bottom: 1px solid var(--line); font-size: 14px; }
 .info-list div:last-child { border-bottom: 0; padding-bottom: 0; }
@@ -36,7 +36,7 @@
 .info-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--e-2); }
 .info-tags li { padding: var(--e-2) var(--e-3); border-radius: var(--pill); background: var(--surface-2); font-size: 14px; }
 .objectifs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--e-5); }
-.objectifs h3 { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-bottom: var(--e-2); }
+.objectifs h3 { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: var(--e-2); }
 .objectifs ul { margin: 0; padding-left: 18px; font-size: 14px; color: var(--muted); }
 .objectifs li + li { margin-top: var(--e-1); }
 

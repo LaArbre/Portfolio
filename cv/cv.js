@@ -76,7 +76,7 @@
 
   /* "Ce n'est pas fini !" : la suite (fiches de travail) arrive plus tard */
   const suite = $("#btn-suite");
-  suite.addEventListener("click", () => {
+  if (suite) suite.addEventListener("click", () => {
     const msg = $("#suite-message");
     const ouvert = suite.getAttribute("aria-expanded") === "true";
     suite.setAttribute("aria-expanded", String(!ouvert));

@@ -9,49 +9,49 @@
   <!-- Le contenu reste caché jusqu'à ce que les polices soient prêtes (pas de saut au chargement) -->
   <script>document.documentElement.classList.add("chargement")</script>
   <!-- Thème (sombre par défaut) posé avant l'affichage : pas de "defer" -->
-  <script src="commun/js/theme.js"></script>
-  <title>Elio Spaeth — Back-end, données & cybersécurité</title>
+  <script src="commun/js/theme.js?v=9"></script>
+  <title>Elio Spaeth | Développeur back-end, données et cybersécurité</title>
   <meta name="description" content="Elio Spaeth, diplômé d'un BTS SIO SLAM à Strasbourg : développement back-end, bases de données et cybersécurité. Recherche une alternance.">
   <!-- Aperçu du lien quand il est partagé (LinkedIn, Discord, messageries…) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
-  <meta property="og:site_name" content="Portfolio — Elio Spaeth">
-  <meta property="og:title" content="Elio Spaeth — Back-end, données & cybersécurité">
+  <meta property="og:site_name" content="Portfolio d'Elio Spaeth">
+  <meta property="og:title" content="Elio Spaeth | Développeur back-end, données et cybersécurité">
   <meta property="og:description" content="Elio Spaeth, diplômé d'un BTS SIO SLAM à Strasbourg : développement back-end, bases de données et cybersécurité. Recherche une alternance.">
   <meta property="og:url" content="https://laarbre.github.io/Portfolio/">
   <meta property="og:image" content="https://laarbre.github.io/Portfolio/commun/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Elio Spaeth — développeur back-end, données et cybersécurité, à côté d'un aperçu de son CV">
+  <meta property="og:image:alt" content="Elio Spaeth, développeur back-end, données et cybersécurité, à côté d'un aperçu de son CV">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://laarbre.github.io/Portfolio/">
   <link rel="icon" href="commun/favicon.svg" type="image/svg+xml">
   <!-- Polices hébergées sur le site : les deux principales sont demandées tout de suite -->
-  <link rel="preload" href="commun/polices/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="commun/polices/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="commun/polices/hanken-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="commun/polices/schibsted-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Commun -->
-  <link rel="stylesheet" href="commun/css/base.css">
-  <link rel="stylesheet" href="commun/css/contact.css">
-  <link rel="stylesheet" href="commun/css/feuille-cv.css">
+  <link rel="stylesheet" href="commun/css/base.css?v=9">
+  <link rel="stylesheet" href="commun/css/contact.css?v=9">
+  <link rel="stylesheet" href="commun/css/feuille-cv.css?v=9">
   <!-- Propre à la page (l'accueil reste à la racine pour GitHub Pages,
        son CSS et son JS sont dans le dossier accueil/) -->
-  <link rel="stylesheet" href="accueil/accueil.css">
+  <link rel="stylesheet" href="accueil/accueil.css?v=9">
 
   <!-- Scripts : "defer" = téléchargés pendant la lecture de la page, exécutés dans l'ordre une fois le HTML prêt -->
   <!-- Contenu -->
-  <script defer src="commun/data/profil.js"></script>
-  <script defer src="commun/data/competences.js"></script>
-  <script defer src="commun/data/parcours.js"></script>
-  <script defer src="commun/data/projets.js"></script>
+  <script defer src="commun/data/profil.js?v=9"></script>
+  <script defer src="commun/data/competences.js?v=9"></script>
+  <script defer src="commun/data/parcours.js?v=9"></script>
+  <script defer src="commun/data/projets.js?v=9"></script>
   <!-- Commun -->
   <!-- Bibliothèque (copie locale) : dessin du QR code du site -->
-  <script defer src="commun/js/qrcode.min.js"></script>
-  <script defer src="commun/js/etat.js"></script>
-  <script defer src="commun/js/rendu-cv.js"></script>
-  <script defer src="commun/js/contact.js"></script>
+  <script defer src="commun/js/qrcode.min.js?v=9"></script>
+  <script defer src="commun/js/etat.js?v=9"></script>
+  <script defer src="commun/js/rendu-cv.js?v=9"></script>
+  <script defer src="commun/js/contact.js?v=9"></script>
   <!-- Propre à la page -->
-  <script defer src="accueil/accueil.js"></script>
+  <script defer src="accueil/accueil.js?v=9"></script>
 </head>
 <body data-etape="accueil" data-racine="./">
 
@@ -60,14 +60,15 @@
 
   <main class="intro">
     <div class="intro-text">
-      <h1>Développeur <span class="nowrap">back-end,</span><br><em>données &amp; cybersécurité.</em></h1>
-      <p class="lead">Diplômé d'un BTS SIO SLAM, à la recherche d'une alternance. Parcourez mon profil en quatre étapes : un CV se construit au fil de la visite, et vous l'emportez à la fin.</p>
+      <h1>Elio Spaeth</h1>
+      <p class="intro-metier">Développeur back-end, données et cybersécurité</p>
+      <p class="lead">Bonjour ! Je viens de finir mon BTS SIO et je cherche une alternance pour ma licence en cybersécurité au CNAM. Au fil des pages, gardez ce qui vous intéresse : à la fin, vous repartez avec un CV d'une page qui correspond à votre poste.</p>
       <ol class="how">
-        <li><strong>Profil</strong>Qui je suis, ce que je cherche.</li>
-        <li><strong>Compétences</strong>Ce que je sais faire.</li>
-        <li><strong>Parcours</strong>Où je l'ai appris.</li>
-        <li><strong>Projets</strong>Ce que j'ai construit.</li>
-        <li><strong>Votre CV</strong>Une page en PDF, avec ce que vous avez gardé.</li>
+        <li><strong>Profil</strong>Ma présentation, mes langues, comment me joindre.</li>
+        <li><strong>Compétences</strong>Langages et outils, avec où je les ai utilisés.</li>
+        <li><strong>Parcours</strong>Formations, stages et jobs d'été.</li>
+        <li><strong>Projets</strong>Dix projets perso, d'école et de stage.</li>
+        <li><strong>Votre CV</strong>Une page avec ce que vous avez gardé, à télécharger en PDF.</li>
       </ol>
       <div class="intro-actions">
         <a class="btn btn-primary btn-lg" href="profil/index.html">Commencer <span aria-hidden="true">→</span></a>

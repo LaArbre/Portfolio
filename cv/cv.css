@@ -5,7 +5,7 @@
 .final-panel { position: sticky; top: calc(var(--topbar-h) + var(--e-6)); display: grid; gap: var(--e-4); }
 
 .panel-card { display: grid; align-content: start; gap: var(--e-3); }   /* boîte : .boite */
-.panel-card h2 { font: 600 18px var(--serif); }
+.panel-card h2 { font: 600 18px var(--titres); }
 
 .summary { list-style: none; margin: 0; padding: 0; }
 .summary li { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; align-items: baseline; padding: var(--e-2) 0; border-bottom: 1px solid var(--line); font-size: 14px; }

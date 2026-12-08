@@ -1,7 +1,8 @@
 /* =========================================================
    CONTENU — Compétences
    Pour chaque compétence :
-     desc    : ce qu'elle recouvre pour moi, en une phrase
+     desc    : une phrase concrète (où, sur quoi) ; "" = pas de phrase,
+               quand le nom suffit
      usages  : où je l'ai utilisée (id d'une expérience, d'une
                formation ou d'un projet) -> la date s'affiche seule
      on      : sur le CV par défaut ?
@@ -14,19 +15,19 @@ CV_DATA.competences = [
     label: "Données",
     items: [
       {
-        id: "s-sql", name: "SQL — MySQL, SQLite", on: true,
-        desc: "Modélisation de bases relationnelles et requêtes.",
+        id: "s-sql", name: "SQL (MySQL, SQLite)", on: true,
+        desc: "Conception des tables et des requêtes : MySQL côté serveur, SQLite dans mes petits outils.",
         usages: ["p-pupsbot", "p-comm", "p-pwd", "p-notes", "f-bts"]
       },
       {
-        id: "s-redis", name: "Redis — cache", on: true,
-        desc: "Mise en cache pour réduire les appels à une API.",
+        id: "s-redis", name: "Redis", on: true,
+        desc: "Cache entre Pupsbot et l'API osu!, pour limiter les appels.",
         usages: ["p-pupsbot"]
       },
       {
-        id: "s-mvc", name: "MVC & ORM", on: true,
-        desc: "Architecture en couches ; conception d'un ORM en Python.",
-        usages: ["p-orm", "f-bts"]
+        id: "s-orm", name: "ORM", on: true,
+        desc: "UniPyORM, un ORM que j'ai écrit en Python pour SQLite et MySQL.",
+        usages: ["p-orm"]
       }
     ]
   },
@@ -36,17 +37,22 @@ CV_DATA.competences = [
     items: [
       {
         id: "s-py", name: "Python", on: true,
-        desc: "Langage principal : automatisation, bases de données, outils d'IA.",
+        desc: "Mon langage principal : scripts d'automatisation, outils avec SQLite, traitement du langage avec NLTK et spaCy.",
         usages: ["x-tech", "x-jgsi", "p-agent", "p-orm", "p-pwd", "p-bot"]
       },
       {
-        id: "s-js", name: "JavaScript — Node.js", on: true,
-        desc: "Interfaces web et services côté serveur.",
+        id: "s-js", name: "JavaScript et Node.js", on: true,
+        desc: "Le serveur de Pupsbot, des interfaces chez MD6 et une application de musique.",
         usages: ["p-pupsbot", "x-md6", "p-music"]
       },
       {
         id: "s-php", name: "PHP", on: true,
-        desc: "Développement serveur selon le modèle MVC.",
+        desc: "Applications web côté serveur pendant le BTS.",
+        usages: ["f-bts"]
+      },
+      {
+        id: "s-mvc", name: "MVC", on: true,
+        desc: "Mes applications PHP du BTS sont organisées en modèle, vue et contrôleur.",
         usages: ["f-bts"]
       },
       {
@@ -56,13 +62,38 @@ CV_DATA.competences = [
       },
       {
         id: "s-bash", name: "Bash", on: true,
-        desc: "Automatisation et administration Linux.",
-        usages: ["x-jgsi", "x-md6"]
+        desc: "Scripts pour automatiser les tâches répétitives, notamment chez MD6.",
+        usages: ["x-md6"]
       },
       {
-        id: "s-autres", name: "Java, C, C++, Windev, PowerShell", on: false,
-        desc: "Étudiés en formation ; C++ utilisé sur Arduino.",
-        usages: ["f-bts", "f-bac", "p-robot"]
+        id: "s-powershell", name: "PowerShell", on: false,
+        desc: "Scripts journalisés pour créer, modifier et supprimer des comptes chez JGSI.",
+        usages: ["x-jgsi"]
+      },
+      {
+        id: "s-workers", name: "Workers et threading", on: true,
+        desc: "Les demandes de Pupsbot sont traitées en parallèle par des workers, avec des files à priorité.",
+        usages: ["p-pupsbot"]
+      },
+      {
+        id: "s-cpp", name: "C++", on: false,
+        desc: "Programmation d'une carte Arduino pour le robot du bac.",
+        usages: ["p-robot", "f-bac"]
+      },
+      {
+        id: "s-c", name: "C", on: false,
+        desc: "Étudié en formation.",
+        usages: ["f-bts"]
+      },
+      {
+        id: "s-java", name: "Java", on: false,
+        desc: "Étudié en formation.",
+        usages: ["f-bts"]
+      },
+      {
+        id: "s-windev", name: "Windev", on: false,
+        desc: "Étudié en formation.",
+        usages: ["f-bts"]
       }
     ]
   },
@@ -71,13 +102,13 @@ CV_DATA.competences = [
     label: "Cybersécurité",
     items: [
       {
-        id: "s-crypto", name: "Hachage, salage, chiffrement", on: true,
-        desc: "Protection des mots de passe et des données stockées.",
+        id: "s-crypto", name: "Cryptographie", on: true,
+        desc: "Mots de passe hachés et salés, données chiffrées dans mes outils Python.",
         usages: ["p-pwd", "p-notes"]
       },
       {
         id: "s-rgpd", name: "RGPD", on: true,
-        desc: "Protection des données personnelles ; recommandations ANSSI et CNIL.",
+        desc: "Vu au BTS, avec les recommandations de l'ANSSI et de la CNIL.",
         usages: ["f-bts"]
       },
       {
@@ -89,26 +120,31 @@ CV_DATA.competences = [
   },
   {
     id: "g-net",
-    label: "Système & réseau",
+    label: "Système et réseau",
     items: [
       {
-        id: "s-linux", name: "Linux, Windows & virtualisation", on: true,
-        desc: "Administration de serveurs, de postes et de machines virtuelles.",
-        usages: ["x-jgsi", "p-music"]
+        id: "s-os", name: "Systèmes d'exploitation (Linux, Windows)", on: true,
+        desc: "Postes clients chez JGSI, dont des migrations vers Windows 11.",
+        usages: ["x-jgsi"]
       },
       {
-        id: "s-reseau", name: "Réseau — IP, SSH, FTP, Nmap", on: true,
-        desc: "Adressage, accès distant, analyse et sécurisation.",
+        id: "s-virtu", name: "Virtualisation", on: true,
+        desc: "Une machine virtuelle qui héberge mon application de musique.",
+        usages: ["p-music"]
+      },
+      {
+        id: "s-reseau", name: "Réseau (IP, SSH, FTP, Nmap)", on: true,
+        desc: "Configuration d'un routeur et étude d'un Wi-Fi maillé chez JGSI.",
         usages: ["x-jgsi"]
       },
       {
         id: "s-docker", name: "Docker", on: false,
-        desc: "Conteneurisation d'une architecture multi-services.",
+        desc: "Les services de Pupsbot tournent dans des conteneurs.",
         usages: ["p-pupsbot"]
       },
       {
-        id: "s-git", name: "Git & GitHub", on: true,
-        desc: "Gestion de versions et publication de projets.",
+        id: "s-git", name: "Git et GitHub", on: true,
+        desc: "Mes projets sont publiés sur github.com/laarbre.",
         usages: ["p-pupsbot", "p-orm", "p-agent", "p-bklight"]
       }
     ]
@@ -118,13 +154,13 @@ CV_DATA.competences = [
     label: "Bureautique",
     items: [
       {
-        id: "s-vba", name: "Excel & macros VBA", on: false,
-        desc: "Automatisation de l'analyse de données.",
+        id: "s-vba", name: "Excel et macros VBA", on: false,
+        desc: "Macros d'analyse de données chez MD6.",
         usages: ["x-md6"]
       },
       {
         id: "s-libre", name: "Microsoft Office, LibreOffice, OpenOffice", on: false,
-        desc: "Suites bureautiques utilisées en formation.",
+        desc: "",
         usages: ["f-mc"]
       }
     ]

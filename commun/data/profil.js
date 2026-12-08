@@ -12,13 +12,13 @@ CV_DATA.profil = {
   // Le visiteur indique ce qu'il cherche : ça devient le titre du CV
   // (la première est celle affichée par défaut)
   accroches: [
-    { id: "acc-poly", label: "Un profil back-end et sécurité", text: "Développeur back-end junior — bases de données et cybersécurité" },
-    { id: "acc-dev", label: "Un développeur back-end", text: "Développeur back-end junior — Python, Node.js, SQL" },
+    { id: "acc-poly", label: "Un profil back-end et sécurité", text: "Développeur back-end junior, bases de données et cybersécurité" },
+    { id: "acc-dev", label: "Un développeur back-end", text: "Développeur back-end junior : Python, Node.js, SQL" },
     { id: "acc-cyber", label: "Un profil cybersécurité", text: "Profil junior en cybersécurité" }
   ],
 
   // Affiché dans le bandeau du CV et sur la page Profil
-  disponibilite: "Recherche une alternance · Disponible immédiatement",
+  disponibilite: "Recherche une alternance, disponible tout de suite",
 
   resume:
     "Diplômé d'un BTS SIO SLAM, je développe en Python et Node.js et conçois des bases de données relationnelles. Admis en licence générale Informatique parcours Cybersécurité au CNAM, je recherche une alternance pour la suivre, ou à défaut un premier emploi en développement.",

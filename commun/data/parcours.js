@@ -22,7 +22,7 @@ CV_DATA.experiences = [
     periodes: [["2026-01", "2026-02"]],
     role: "Stage développeur",
     company: "TechAlchemy",
-    date: "Janv. – févr. 2026 · 5 sem.",
+    date: "Janv. – févr. 2026, 5 semaines",
     tags: ["Python", "IA"],
     bullets: [
       "Développement d'outils intégrant de l'IA",
@@ -35,8 +35,8 @@ CV_DATA.experiences = [
     type: "stage", court: "JGSI",
     periodes: [["2025-06", "2025-07"]],
     role: "Stage développeur et réseau",
-    company: "JGSI — Strasbourg",
-    date: "Juin – juill. 2025 · 6 sem.",
+    company: "JGSI, Strasbourg",
+    date: "Juin – juill. 2025, 6 semaines",
     tags: ["Python", "Bash", "Réseau", "Sécurité", "Linux / Windows"],
     bullets: [
       "Déploiement et optimisation de scripts d'automatisation",
@@ -50,8 +50,8 @@ CV_DATA.experiences = [
     type: "stage", court: "MD6",
     periodes: [["2024-08", "2024-08"]],
     role: "Stage développeur",
-    company: "MD6 — Entzheim",
-    date: "Août 2024 · 3 sem.",
+    company: "MD6, Entzheim",
+    date: "Août 2024, 3 semaines",
     tags: ["JavaScript", "Bash", "Excel / VBA"],
     bullets: [
       "Développement d'interfaces en JavaScript",
@@ -65,7 +65,7 @@ CV_DATA.experiences = [
     type: "emploi", court: "DidiLand",
     periodes: [["2023-07", "2023-08"], ["2024-07", "2024-07"], ["2026-07", "2026-08"]],   // À PRÉCISER : mois des saisons (provisoire : été)
     role: "Opérateur d'attractions",
-    company: "DidiLand — Morsbronn",
+    company: "DidiLand, Morsbronn",
     date: "Saisons 2023, 2024 et 2026",
     tags: ["Sécurité", "Accueil du public"],
     bullets: [
@@ -79,7 +79,7 @@ CV_DATA.experiences = [
     type: "emploi", court: "Aldi",
     periodes: [["2025-08", "2025-08"]],
     role: "Employé commercial",
-    company: "Aldi — Soultz-sous-Forêts",
+    company: "Aldi, Soultz-sous-Forêts",
     date: "Août 2025",
     tags: ["Relation client", "Travail en équipe"],
     bullets: [
@@ -106,8 +106,8 @@ CV_DATA.experiences = [
     type: "stage", court: "Alstom",
     periodes: [["2020-03", "2020-03"]],   // À PRÉCISER : mois (provisoire)
     role: "Stage d'observation",
-    company: "Alstom — Reichshoffen",
-    date: "2020 · 2 sem.",
+    company: "Alstom, Reichshoffen",
+    date: "2020, 2 semaines",
     tags: ["Tests", "Systèmes embarqués"],
     bullets: [
       "Suivi d'un technicien lors des essais des systèmes embarqués d'un train"
@@ -119,7 +119,7 @@ CV_DATA.experiences = [
     type: "stage", court: "Mitschler",
     periodes: [["2019-12", "2019-12"]],   // À PRÉCISER : mois (provisoire)
     role: "Stage de 3e",
-    company: "Peinture Mitschler — Niederbronn-les-Bains",
+    company: "Peinture Mitschler, Niederbronn-les-Bains",
     date: "2019",
     tags: ["Découverte d'un métier"],
     bullets: [
@@ -130,10 +130,10 @@ CV_DATA.experiences = [
 ];
 
 CV_DATA.formations = [
-  { id: "f-cnam", court: "Licence CNAM", periodes: [["2026-09", null]], title: "Licence générale Informatique — parcours Cybersécurité", school: "CNAM, Strasbourg · Admis, en recherche d'alternance", date: "Rentrée 2026", on: true, certificat: null },
-  { id: "f-bts", court: "BTS SIO", periodes: [["2024-09", "2026-06"]], title: "BTS SIO — option SLAM", school: "Lycée René Cassin, Strasbourg · Solutions logicielles et applications métiers", date: "2024 – 2026", on: true, certificat: null },
-  { id: "f-mc", court: "MC SNO", periodes: [["2023-09", "2024-06"]], title: "MC Services Numériques aux Organisations", school: "Lycée René Cassin, Strasbourg · Bureautique, outils collaboratifs et e-réputation", date: "2023 – 2024", on: false, certificat: null },
-  { id: "f-bac", court: "Bac STI2D", periodes: [["2020-09", "2023-06"]], title: "Bac STI2D — option SIN", school: "Lycée Heinrich-Nessel, Haguenau · Systèmes d'information et numérique", date: "2020 – 2023", on: true, certificat: null },
+  { id: "f-cnam", court: "Licence CNAM", periodes: [["2026-09", null]], title: "Licence générale Informatique, parcours Cybersécurité", school: "CNAM, Strasbourg. Admis, en recherche d'alternance", date: "Rentrée 2026", on: true, certificat: null },
+  { id: "f-bts", court: "BTS SIO", periodes: [["2024-09", "2026-06"]], title: "BTS SIO, option SLAM", school: "Lycée René Cassin, Strasbourg (solutions logicielles et applications métiers)", date: "2024 – 2026", on: true, certificat: null },
+  { id: "f-mc", court: "MC SNO", periodes: [["2023-09", "2024-06"]], title: "MC Services Numériques aux Organisations", school: "Lycée René Cassin, Strasbourg (bureautique, outils collaboratifs et e-réputation)", date: "2023 – 2024", on: false, certificat: null },
+  { id: "f-bac", court: "Bac STI2D", periodes: [["2020-09", "2023-06"]], title: "Bac STI2D, option SIN", school: "Lycée Heinrich-Nessel, Haguenau (systèmes d'information et numérique)", date: "2020 – 2023", on: true, certificat: null },
   { id: "f-brevet", court: "Brevet", periodes: [["2020-06", "2020-06"]], title: "Brevet des collèges", school: "Collège Jacques Tati, Mertzwiller", date: "2020", on: false, certificat: null }
 ];
 

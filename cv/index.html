@@ -9,36 +9,36 @@
   <!-- Le contenu reste caché jusqu'à ce que les polices soient prêtes (pas de saut au chargement) -->
   <script>document.documentElement.classList.add("chargement")</script>
   <!-- Thème (sombre par défaut) posé avant l'affichage : pas de "defer" -->
-  <script src="../commun/js/theme.js"></script>
-  <title>Votre CV — Elio Spaeth</title>
+  <script src="../commun/js/theme.js?v=9"></script>
+  <title>Votre CV | Elio Spaeth</title>
   <link rel="icon" href="../commun/favicon.svg" type="image/svg+xml">
   <!-- Polices hébergées sur le site : les deux principales sont demandées tout de suite -->
-  <link rel="preload" href="../commun/polices/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../commun/polices/fraunces-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../commun/polices/hanken-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../commun/polices/schibsted-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Commun -->
-  <link rel="stylesheet" href="../commun/css/base.css">
-  <link rel="stylesheet" href="../commun/css/contact.css">
-  <link rel="stylesheet" href="../commun/css/barre-progression.css">
-  <link rel="stylesheet" href="../commun/css/feuille-cv.css">
+  <link rel="stylesheet" href="../commun/css/base.css?v=9">
+  <link rel="stylesheet" href="../commun/css/contact.css?v=9">
+  <link rel="stylesheet" href="../commun/css/barre-progression.css?v=9">
+  <link rel="stylesheet" href="../commun/css/feuille-cv.css?v=9">
   <!-- Propre à la page -->
-  <link rel="stylesheet" href="cv.css">
+  <link rel="stylesheet" href="cv.css?v=9">
 
   <!-- Scripts : "defer" = téléchargés pendant la lecture de la page, exécutés dans l'ordre une fois le HTML prêt -->
   <!-- Contenu -->
-  <script defer src="../commun/data/profil.js"></script>
-  <script defer src="../commun/data/competences.js"></script>
-  <script defer src="../commun/data/parcours.js"></script>
-  <script defer src="../commun/data/projets.js"></script>
+  <script defer src="../commun/data/profil.js?v=9"></script>
+  <script defer src="../commun/data/competences.js?v=9"></script>
+  <script defer src="../commun/data/parcours.js?v=9"></script>
+  <script defer src="../commun/data/projets.js?v=9"></script>
   <!-- Commun -->
   <!-- Bibliothèque (copie locale) : dessin du QR code du site -->
-  <script defer src="../commun/js/qrcode.min.js"></script>
-  <script defer src="../commun/js/etat.js"></script>
-  <script defer src="../commun/js/rendu-cv.js"></script>
-  <script defer src="../commun/js/contact.js"></script>
-  <script defer src="../commun/js/barre-progression.js"></script>
+  <script defer src="../commun/js/qrcode.min.js?v=9"></script>
+  <script defer src="../commun/js/etat.js?v=9"></script>
+  <script defer src="../commun/js/rendu-cv.js?v=9"></script>
+  <script defer src="../commun/js/contact.js?v=9"></script>
+  <script defer src="../commun/js/barre-progression.js?v=9"></script>
   <!-- Propre à la page -->
-  <script defer src="cv.js"></script>
+  <script defer src="cv.js?v=9"></script>
 </head>
 <body data-etape="cv" data-racine="../">
 
@@ -46,9 +46,7 @@
 
   <main class="page">
     <header class="step-head">
-      <p class="kicker">Étape 5 sur 5</p>
-      <h1>Votre CV sur mesure</h1>
-      <p class="lead">Voici le résultat de vos choix. Téléchargez-le en PDF ou partagez le lien de cette version.</p>
+      <h1>Votre CV</h1>
     </header>
 
     <div class="final">
@@ -81,15 +79,7 @@
 
     <nav class="step-nav" aria-label="Navigation entre étapes">
       <a class="btn btn-ghost" href="../projets/index.html">← Projets</a>
-      <!-- Suite du site (fiches de travail) : pas encore en ligne -->
-      <div class="suite">
-        <button type="button" class="btn btn-primary btn-suite" id="btn-suite" aria-expanded="false" aria-controls="suite-message">
-          Ce n'est pas fini ! <span class="badge-bientot">Bientôt</span>
-        </button>
-        <p class="suite-message" id="suite-message" hidden>
-          Il y a une suite après le CV. Elle est en construction, revenez bientôt.
-        </p>
-      </div>
+      <!-- Suite du site (fiches de travail) : le bouton « Ce n'est pas fini ! » reviendra quand elle existera (voir cv.js) -->
     </nav>
   </main>
 

@@ -7,7 +7,7 @@
 
 .block { margin-bottom: var(--e-7); }
 .block-head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--e-3); margin-bottom: var(--e-4); }
-.block-head h2 { font: 600 20px var(--serif); }
+.block-head h2 { font: 600 20px var(--titres); }
 .block-head p { color: var(--muted); font-size: 14px; margin-top: var(--e-1); }
 
 /* ---------- Interrupteur discret "Sur le CV" ---------- */

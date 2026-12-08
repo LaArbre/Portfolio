@@ -41,7 +41,7 @@
     CV.setMany([e.target.dataset.id], e.target.checked);
     // Seule la pastille cliquée change de texte : on ne recentre qu'elle
     // (pour le rond +/✓ de Parcours : sa nouvelle icône et la bulle « Sur le CV »)
-    const zone = e.target.closest(".cv-toggle, .cv-rond, .cv-coin");
+    const zone = e.target.closest(".cv-toggle, .cv-rond, .cv-coin, .cv-case");
     if (zone) CV.optique(zone);
     // Boutons marqués data-bulle : une petite bulle « Sur le CV » / « Retiré du CV » monte et s'efface
     const hote = e.target.closest("[data-bulle]");
