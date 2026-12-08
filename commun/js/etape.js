@@ -41,8 +41,21 @@
     CV.setMany([e.target.dataset.id], e.target.checked);
     // Seule la pastille cliquée change de texte : on ne recentre qu'elle
     // (pour le rond +/✓ de Parcours : sa nouvelle icône et la bulle « Sur le CV »)
-    const zone = e.target.closest(".cv-toggle, .cv-rond");
+    const zone = e.target.closest(".cv-toggle, .cv-rond, .cv-coin");
     if (zone) CV.optique(zone);
+    // Boutons marqués data-bulle : une petite bulle « Sur le CV » / « Retiré du CV » monte et s'efface
+    const hote = e.target.closest("[data-bulle]");
+    if (hote) {
+      hote.querySelector(".cv-bulle")?.remove();
+      const bulle = document.createElement("span");
+      bulle.className = "cv-bulle";
+      bulle.setAttribute("aria-hidden", "true");
+      bulle.textContent = e.target.checked ? "Sur le CV" : "Retiré du CV";
+      hote.append(bulle);
+      CV.optique(hote);
+      bulle.addEventListener("animationend", () => bulle.remove());
+      setTimeout(() => bulle.remove(), 1600); // au cas où l'animation ne se termine pas (onglet en arrière-plan)
+    }
   });
 
   /* À appeler par chaque page, une fois son contenu affiché */

@@ -62,7 +62,7 @@
   // Ajout au CV : un simple rond, + quand l'élément n'y est pas, ✓ quand il y est
   const PLUS = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
   const rondCV = e => `
-    <label class="cv-rond" title="Ajouter au CV / retirer du CV">
+    <label class="cv-rond" data-bulle title="Ajouter au CV / retirer du CV">
       <input type="checkbox" data-id="${e.id}" ${CV.state.sel.has(e.id) ? "checked" : ""} aria-label="Sur le CV : ${esc(e.court)}">
       <span class="cv-rond-ic" aria-hidden="true"><span class="ic-plus">${PLUS}</span><span class="ic-check">${CV.CHECK}</span></span>
     </label>`;
@@ -317,21 +317,6 @@
     carte.dataset.parMain = "1"; // ouverte ou fermée à la main : la frise n'y touche plus
   });
   let ouverteParFrise = null;
-
-  // Ajout / retrait du CV : une petite bulle « Sur le CV » ou « Retiré du CV » monte au-dessus du rond et s'efface
-  document.querySelector(".cards").addEventListener("change", e => {
-    const input = e.target.closest(".cv-rond input");
-    if (!input) return;
-    const rond = input.closest(".cv-rond");
-    rond.querySelector(".cv-bulle")?.remove();
-    const bulle = document.createElement("span");
-    bulle.className = "cv-bulle";
-    bulle.setAttribute("aria-hidden", "true");
-    bulle.textContent = input.checked ? "Sur le CV" : "Retiré du CV";
-    rond.append(bulle);
-    bulle.addEventListener("animationend", () => bulle.remove());
-    setTimeout(() => bulle.remove(), 1600); // au cas où l'animation ne se termine pas (onglet en arrière-plan)
-  });
 
   const aller = id => {
     const carteCible = document.getElementById(id);

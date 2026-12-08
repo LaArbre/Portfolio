@@ -1,31 +1,62 @@
 /* =========================================================
-   PAGE PROJETS : grille de projets
-   Bas de chaque carte : "Sur le CV" à gauche, lien GitHub à droite
+   PAGE PROJETS : grille « bento »
+   - projets triés du plus récent au plus ancien (champ "mois")
+   - taille de la case tirée des données : vedette -> grande,
+     on: true -> moyenne, on: false -> petite
+   - ajout au CV : le coin replié en haut à droite de la case
+   - capture affichée seulement si "image" est renseignée
    ========================================================= */
 (() => {
   "use strict";
 
   const CV = window.CV;
-  const projets = window.CV_DATA.projets;
-  const { esc } = CV;
+  const { esc, state } = CV;
 
-  const GITHUB = CV.iconeGithub;
+  const ORIGINES = { perso: "Perso", ecole: "École", stage: "Stage", contribution: "Contribution" };
+  const PLUS = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+  const FLECHE = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  // Du plus récent au plus ancien ; sans mois : à la fin, dans l'ordre des données
+  const projets = [...window.CV_DATA.projets].sort((a, b) =>
+    (b.mois || "").localeCompare(a.mois || ""));
+
+  const taille = pr => pr.vedette ? "grande" : pr.on ? "moyenne" : "petite";
+
+  // Le coin replié : + quand le projet n'est pas sur le CV, ✓ quand il y est
+  const coin = pr => `
+    <label class="cv-coin" data-bulle title="Ajouter au CV / retirer du CV">
+      <input type="checkbox" data-id="${pr.id}" ${state.sel.has(pr.id) ? "checked" : ""} aria-label="${esc(pr.title)} sur le CV">
+      <span class="cv-coin-pli" aria-hidden="true"><span class="ic-plus">${PLUS}</span><span class="ic-check">${CV.CHECK}</span></span>
+    </label>`;
+
+  // « Stage · TechAlchemy · Févr. 2026 »
+  const meta = pr => [ORIGINES[pr.origine], pr.lieu, pr.year].filter(Boolean).map(esc).join(" · ");
+
+  // Ligne du dépôt : le vrai nom (« laarbre/AgentNLU »), en police à chasse fixe
+  const depot = pr => {
+    if (!pr.link) return "";
+    const nom = pr.link.replace(/^https?:\/\/github\.com\//i, "").replace(/\/$/, "");
+    return `<a class="projet-depot" href="${esc(pr.link)}" target="_blank" rel="noopener">${CV.iconeGithub}<span>${esc(nom)}</span>${FLECHE}</a>`;
+  };
 
   const carte = pr => `
-    <article class="card boite" id="${pr.id}">
+    <article class="card boite projet taille-${taille(pr)}${pr.image ? " a-image" : ""}" id="${pr.id}">
+      ${coin(pr)}
       <div class="card-body">
-        <div class="card-top"><strong class="titre-carte">${esc(pr.title)}</strong>${pr.year ? `<span class="date">${esc(pr.year)}</span>` : ""}</div>
-        <div class="card-sub mono">${esc(pr.stack)}</div>
-        <p>${esc(pr.desc)}</p>
-      </div>
-      <div class="card-pied">
-        ${CV.interrupteur(pr.id)}
-        ${pr.link ? `<a class="pastille pastille-lien" href="${esc(pr.link)}" target="_blank" rel="noopener" aria-label="Voir le dépôt GitHub de ${esc(pr.title)}">${GITHUB}<span>GitHub</span></a>` : ""}
+        ${pr.image ? `<img class="projet-image" src="${esc(CV.racine + pr.image)}" alt="" loading="lazy" decoding="async">` : ""}
+        <p class="projet-meta">${meta(pr)}</p>
+        <h2 class="titre-carte">${esc(pr.title)}</h2>
+        <p class="projet-desc">${esc(pr.desc)}</p>
+        ${pr.note ? `<p class="projet-note">${esc(pr.note)}</p>` : ""}
+        <div class="projet-pied">
+          <div class="tags projet-tech">${pr.stack.split("·").map(t => `<span>${esc(t.trim())}</span>`).join("")}</div>
+          ${depot(pr)}
+        </div>
       </div>
     </article>`;
 
   document.getElementById("contenu-etape").innerHTML =
-    `<div class="cards projets-grid">${projets.map(carte).join("")}</div>`;
+    `<div class="cards bento">${projets.map(carte).join("")}</div>`;
 
   CV.demarrerEtape();
 })();

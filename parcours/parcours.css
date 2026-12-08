@@ -112,24 +112,8 @@
 .carte-parcours:has(.cv-rond input:checked) {
   border-color: color-mix(in srgb, var(--accent) 18%, var(--line));
 }
-/* La bulle « Sur le CV » / « Retiré du CV » : monte doucement au-dessus du rond, puis s'efface */
-.cv-bulle {
-  position: absolute; right: -4px; bottom: calc(100% + 8px); z-index: 2;
-  padding: 4px 10px; border-radius: var(--pill);
-  background: var(--surface-2); border: 1px solid var(--line); box-shadow: var(--shadow);
-  font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap; pointer-events: none;
-  animation: bulle 1.3s var(--ease) forwards;
-}
-@keyframes bulle {
-  0%   { opacity: 0; transform: translateY(6px) scale(.92); }
-  18%  { opacity: 1; transform: translateY(0) scale(1); }
-  70%  { opacity: 1; transform: translateY(-4px); }
-  100% { opacity: 0; transform: translateY(-12px); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .cv-bulle { animation-name: bulle-fondu; }
-  @keyframes bulle-fondu { 0%, 100% { opacity: 0; } 15%, 75% { opacity: 1; } }
-}
+/* La bulle « Sur le CV » (style commun : etape.css) monte au-dessus du rond */
+.cv-rond .cv-bulle { right: -4px; bottom: calc(100% + 8px); }
 
 /* La flèche : en premier, dans un rond discret */
 .card-plier {

@@ -1,15 +1,121 @@
-/* PAGE PROJETS */
+/* =========================================================
+   PAGE PROJETS : grille « bento »
+   ========================================================= */
 
-.projets-grid { grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); }
-.card-sub.mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 13px; }
+/* Titre seul : moins d'espace qu'avec l'accroche et le sous-titre */
+.step-head { margin-bottom: var(--e-5); }
+.step-head h1 { margin-top: 0; }
 
-/* Cartes étroites : le contenu en haut, les pastilles en bas */
-.projets-grid .card { flex-direction: column; }
-.projets-grid .card-body { width: 100%; }
+/* ---------- La grille ----------
+   4 colonnes ; grande case = 2 × 2, moyenne = 2 × 1, petite = 1 × 1.
+   "dense" : les petites cases viennent combler les trous laissés par les grandes. */
+.bento {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: row dense;
+  gap: var(--e-4);
+}
+.projet.taille-grande  { grid-column: span 2; grid-row: span 2; }
+.projet.taille-moyenne { grid-column: span 2; }
+.projet.a-image        { grid-row: span 2; }   /* une capture a besoin de hauteur */
 
-/* Pied de carte : "Sur le CV" à gauche, lien GitHub à droite */
-.card-pied {
-  width: 100%; margin-top: auto;
-  display: flex; justify-content: space-between; align-items: center; gap: var(--e-2);
+@media (max-width: 980px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .projet.taille-grande, .projet.taille-moyenne { grid-column: auto; }
+  .projet.taille-grande { grid-row: auto; }
 }
 
+/* ---------- La case ---------- */
+.projet {
+  position: relative;
+  flex-direction: column; gap: 0;
+  transition: border-color .25s ease;
+}
+.projet .card-body { display: flex; flex-direction: column; height: 100%; }
+@media (max-width: 640px) { .projet { flex-direction: column; } }
+
+/* Sur le CV : seule la bordure prend une légère teinte (comme sur Parcours) */
+.projet:has(.cv-coin input:checked) { border-color: color-mix(in srgb, var(--accent) 18%, var(--line)); }
+
+/* Origine · lieu · date, au-dessus du titre ; on laisse la place au coin */
+.projet-meta {
+  margin: 0 var(--e-6) 0 0;
+  font-size: 12px; font-weight: 600; letter-spacing: .02em; color: var(--muted);
+}
+.card .projet-meta { margin-top: 0; font-size: 12px; }
+.projet .titre-carte { margin: var(--e-1) var(--e-6) 0 0; }
+.projet.taille-grande .titre-carte { font-size: clamp(22px, 2.2vw, 28px); line-height: 1.15; }
+
+.card p.projet-desc { margin-top: var(--e-2); }
+.projet.taille-grande p.projet-desc { font-size: 15px; color: var(--ink); max-width: 46ch; }
+.card p.projet-note {
+  margin-top: var(--e-3); padding-left: var(--e-3);
+  border-left: 2px solid var(--accent); font-size: 13px;
+}
+
+/* Pied de case : technologies puis dépôt, toujours collés en bas */
+.projet-pied { margin-top: auto; padding-top: var(--e-3); display: flex; flex-direction: column; align-items: flex-start; gap: var(--e-3); }
+
+/* Technologies : petites étiquettes à chasse fixe, sans lien */
+.projet-tech { margin-top: 0; }
+.projet-tech > span { font: 500 12px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; }
+
+/* Dépôt GitHub : le vrai nom du dépôt, en bas de la case */
+.projet-depot {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start;
+  font: 500 13px/1.4 ui-monospace, "Cascadia Code", Consolas, monospace;
+  color: var(--muted); text-decoration: none;
+}
+.projet-depot svg { width: 14px; height: 14px; flex: none; }
+.projet-depot svg:last-child { width: 12px; height: 12px; transition: transform .2s var(--ease); }
+.projet-depot span { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: color .2s ease, text-decoration-color .2s ease; }
+.projet-depot:hover { color: var(--ink); }
+.projet-depot:hover span { text-decoration-color: var(--accent); }
+.projet-depot:hover svg:last-child { transform: translate(2px, -2px); color: var(--accent); }
+.projet-depot:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* Capture du projet : affichée seulement si "image" est renseignée dans les données */
+.projet-image {
+  display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover;
+  border-radius: var(--radius-sm); margin-bottom: var(--e-4);
+  background: var(--surface-2);
+}
+
+/* ---------- Le coin replié : ajout au CV ----------
+   Un triangle dans l'angle haut droit de la case.
+   Vide (+) : pas sur le CV ; rempli d'accent (✓) : sur le CV. */
+.cv-coin {
+  position: absolute; top: -1px; right: -1px; z-index: 1;
+  width: 44px; height: 44px; cursor: pointer;
+  border-top-right-radius: var(--radius);
+}
+.cv-coin input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.cv-coin-pli {
+  position: absolute; inset: 0;
+  border-top-right-radius: var(--radius);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  background: var(--surface-2); color: var(--muted);
+  transition: background .2s ease, color .2s ease, clip-path .25s var(--ease);
+}
+/* Le pli : une fine diagonale plus claire, comme un coin de page retourné */
+.cv-coin-pli::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(225deg, transparent 49%, var(--line) 49.5%, var(--line) 51%, transparent 51.5%);
+}
+.cv-coin-pli > span { position: absolute; top: 7px; right: 7px; display: grid; place-items: center; width: 14px; height: 14px; }
+.cv-coin-pli svg { width: 14px; height: 14px; }
+.cv-coin .ic-check, .cv-coin input:checked + .cv-coin-pli .ic-plus { visibility: hidden; }
+.cv-coin input:checked + .cv-coin-pli .ic-check { visibility: visible; }
+
+.cv-coin:hover .cv-coin-pli { color: var(--accent); clip-path: polygon(-8% 0, 100% 0, 100% 108%); }
+.cv-coin input:checked + .cv-coin-pli { background: var(--accent); color: var(--accent-ink, #fff); }
+.cv-coin input:checked + .cv-coin-pli::after { opacity: 0; }
+.cv-coin:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* La bulle part du coin, vers la gauche */
+.cv-coin .cv-bulle { right: calc(100% + 4px); top: 8px; }
+
+/* Texte des cases justifié, avec césure pour éviter les grands blancs dans les petites cases */
+.projet-desc, .projet-note { text-align: justify; hyphens: auto; }
