@@ -51,6 +51,18 @@
     rafraichir();
   });
 
+  /* ---------- Version du PDF : mise en page (par défaut) ou simple ---------- */
+  const versions = document.querySelectorAll('input[name="version-cv"]');
+  const majVersion = () => {
+    versions.forEach(r => { r.checked = r.value === CV.versionCV; });
+  };
+  versions.forEach(r => r.addEventListener("change", () => {
+    CV.choisirVersion(r.value);
+    majVersion();
+    rafraichir();
+  }));
+  majVersion();
+
   $("#btn-print").addEventListener("click", CV.imprimer);
 
   $("#btn-reset").addEventListener("click", () => {

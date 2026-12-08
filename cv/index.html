@@ -9,7 +9,7 @@
   <!-- Le contenu reste caché jusqu'à ce que les polices soient prêtes (pas de saut au chargement) -->
   <script>document.documentElement.classList.add("chargement")</script>
   <!-- Thème (sombre par défaut) posé avant l'affichage : pas de "defer" -->
-  <script src="../commun/js/theme.js?v=9"></script>
+  <script src="../commun/js/theme.js?v=15"></script>
   <title>Votre CV | Elio Spaeth</title>
   <link rel="icon" href="../commun/favicon.svg" type="image/svg+xml">
   <!-- Polices hébergées sur le site : les deux principales sont demandées tout de suite -->
@@ -17,28 +17,28 @@
   <link rel="preload" href="../commun/polices/schibsted-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Commun -->
-  <link rel="stylesheet" href="../commun/css/base.css?v=9">
-  <link rel="stylesheet" href="../commun/css/contact.css?v=9">
-  <link rel="stylesheet" href="../commun/css/barre-progression.css?v=9">
-  <link rel="stylesheet" href="../commun/css/feuille-cv.css?v=9">
+  <link rel="stylesheet" href="../commun/css/base.css?v=15">
+  <link rel="stylesheet" href="../commun/css/contact.css?v=15">
+  <link rel="stylesheet" href="../commun/css/barre-progression.css?v=15">
+  <link rel="stylesheet" href="../commun/css/feuille-cv.css?v=15">
   <!-- Propre à la page -->
-  <link rel="stylesheet" href="cv.css?v=9">
+  <link rel="stylesheet" href="cv.css?v=15">
 
   <!-- Scripts : "defer" = téléchargés pendant la lecture de la page, exécutés dans l'ordre une fois le HTML prêt -->
   <!-- Contenu -->
-  <script defer src="../commun/data/profil.js?v=9"></script>
-  <script defer src="../commun/data/competences.js?v=9"></script>
-  <script defer src="../commun/data/parcours.js?v=9"></script>
-  <script defer src="../commun/data/projets.js?v=9"></script>
+  <script defer src="../commun/data/profil.js?v=15"></script>
+  <script defer src="../commun/data/competences.js?v=15"></script>
+  <script defer src="../commun/data/parcours.js?v=15"></script>
+  <script defer src="../commun/data/projets.js?v=15"></script>
   <!-- Commun -->
   <!-- Bibliothèque (copie locale) : dessin du QR code du site -->
-  <script defer src="../commun/js/qrcode.min.js?v=9"></script>
-  <script defer src="../commun/js/etat.js?v=9"></script>
-  <script defer src="../commun/js/rendu-cv.js?v=9"></script>
-  <script defer src="../commun/js/contact.js?v=9"></script>
-  <script defer src="../commun/js/barre-progression.js?v=9"></script>
+  <script defer src="../commun/js/qrcode.min.js?v=15"></script>
+  <script defer src="../commun/js/etat.js?v=15"></script>
+  <script defer src="../commun/js/rendu-cv.js?v=15"></script>
+  <script defer src="../commun/js/contact.js?v=15"></script>
+  <script defer src="../commun/js/barre-progression.js?v=15"></script>
   <!-- Propre à la page -->
-  <script defer src="cv.js?v=9"></script>
+  <script defer src="cv.js?v=15"></script>
 </head>
 <body data-etape="cv" data-racine="../">
 
@@ -50,10 +50,10 @@
     </header>
 
     <div class="final">
-      <div class="final-stage"><div class="cv-frame js-preview"></div></div>
+      <div class="final-stage"><div class="cv-frame js-preview" data-version="choisie"></div></div>
 
       <aside class="final-panel">
-        <div class="panel-card boite">
+        <div class="panel-card boite carte-pdf">
           <h2>Contenu</h2>
           <ul class="summary" id="resume-selection"></ul>
           <label class="switch">
@@ -61,10 +61,14 @@
             <span class="switch-ui" aria-hidden="true"></span>
             <span>Afficher le détail des missions et projets</span>
           </label>
+          <fieldset class="versions">
+            <legend>Version du PDF</legend>
+            <div class="versions-choix">
+              <label><input type="radio" name="version-cv" value="mise"><span class="v-carte"><span class="v-mini v-mini-mise" aria-hidden="true"><i></i></span><span class="v-nom">Mise en page</span><span class="v-desc">Deux colonnes, pour un recruteur</span></span></label>
+              <label><input type="radio" name="version-cv" value="simple"><span class="v-carte"><span class="v-mini v-mini-simple" aria-hidden="true"><i></i></span><span class="v-nom">Simple</span><span class="v-desc">Une colonne, pour les sites d'emploi</span></span></label>
+            </div>
+          </fieldset>
           <div id="page-info" class="page-info" role="status"></div>
-        </div>
-
-        <div class="panel-card boite">
           <button type="button" class="btn btn-primary btn-block" id="btn-print">Télécharger en PDF</button>
           <p class="hint">Dans la fenêtre qui s'ouvre, choisissez « Enregistrer au format PDF ».</p>
           <button type="button" class="btn btn-ghost btn-block" id="btn-share">Copier le lien de cette version</button>
