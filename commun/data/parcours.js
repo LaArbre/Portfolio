@@ -10,6 +10,8 @@
      periodes : [[début, fin], ...] au format "AAAA-MM", fin incluse.
                 Un élément peut avoir plusieurs périodes (saisons).
                 fin: null = en cours / à venir.
+     certificat : (formations) chemin du diplôme, ex. "commun/docs/bts.pdf" ;
+                  null = pas encore de fichier, la pastille « Diplôme » reste cachée.
    ========================================================= */
 window.CV_DATA = window.CV_DATA || {};
 
@@ -128,11 +130,11 @@ CV_DATA.experiences = [
 ];
 
 CV_DATA.formations = [
-  { id: "f-cnam", court: "Licence CNAM", periodes: [["2026-09", null]], title: "Licence générale Informatique — parcours Cybersécurité", school: "CNAM, Strasbourg · Admis, en recherche d'alternance", date: "Rentrée 2026", on: true },
-  { id: "f-bts", court: "BTS SIO", periodes: [["2024-09", "2026-06"]], title: "BTS SIO — option SLAM", school: "Lycée René Cassin, Strasbourg · Solutions logicielles et applications métiers", date: "2024 – 2026", on: true },
-  { id: "f-mc", court: "MC SNO", periodes: [["2023-09", "2024-06"]], title: "MC Services Numériques aux Organisations", school: "Lycée René Cassin, Strasbourg · Bureautique, outils collaboratifs et e-réputation", date: "2023 – 2024", on: false },
-  { id: "f-bac", court: "Bac STI2D", periodes: [["2020-09", "2023-06"]], title: "Bac STI2D — option SIN", school: "Lycée Heinrich-Nessel, Haguenau · Systèmes d'information et numérique", date: "2020 – 2023", on: true },
-  { id: "f-brevet", court: "Brevet", periodes: [["2020-06", "2020-06"]], title: "Brevet des collèges", school: "Collège Jacques Tati, Mertzwiller", date: "2020", on: false }
+  { id: "f-cnam", court: "Licence CNAM", periodes: [["2026-09", null]], title: "Licence générale Informatique — parcours Cybersécurité", school: "CNAM, Strasbourg · Admis, en recherche d'alternance", date: "Rentrée 2026", on: true, certificat: null },
+  { id: "f-bts", court: "BTS SIO", periodes: [["2024-09", "2026-06"]], title: "BTS SIO — option SLAM", school: "Lycée René Cassin, Strasbourg · Solutions logicielles et applications métiers", date: "2024 – 2026", on: true, certificat: null },
+  { id: "f-mc", court: "MC SNO", periodes: [["2023-09", "2024-06"]], title: "MC Services Numériques aux Organisations", school: "Lycée René Cassin, Strasbourg · Bureautique, outils collaboratifs et e-réputation", date: "2023 – 2024", on: false, certificat: null },
+  { id: "f-bac", court: "Bac STI2D", periodes: [["2020-09", "2023-06"]], title: "Bac STI2D — option SIN", school: "Lycée Heinrich-Nessel, Haguenau · Systèmes d'information et numérique", date: "2020 – 2023", on: true, certificat: null },
+  { id: "f-brevet", court: "Brevet", periodes: [["2020-06", "2020-06"]], title: "Brevet des collèges", school: "Collège Jacques Tati, Mertzwiller", date: "2020", on: false, certificat: null }
 ];
 
 /* ---------------------------------------------------------

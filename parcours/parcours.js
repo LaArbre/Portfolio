@@ -59,7 +59,21 @@
       ${e.tags?.length ? `<div class="tags">${e.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}`;
   };
 
-  // Une carte : la flèche d'abord, le titre et le lieu, puis la date et l'ajout au CV à droite
+  // Ajout au CV : un simple rond, + quand l'élément n'y est pas, ✓ quand il y est
+  const PLUS = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5v9M3.5 8h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+  const rondCV = e => `
+    <label class="cv-rond" title="Ajouter au CV / retirer du CV">
+      <input type="checkbox" data-id="${e.id}" ${CV.state.sel.has(e.id) ? "checked" : ""} aria-label="Sur le CV : ${esc(e.court)}">
+      <span class="cv-rond-ic" aria-hidden="true"><span class="ic-plus">${PLUS}</span><span class="ic-check">${CV.CHECK}</span></span>
+    </label>`;
+
+  // Lien vers le diplôme : n'apparaît que lorsque le fichier est renseigné (champ "certificat")
+  const DOC = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.5h5.5L12.5 4.5v10H4z M9.5 1.5v3h3 M6 8h4.5 M6 10.5h4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
+  const certificat = e => e.certificat
+    ? `<a class="pastille pastille-lien" href="${esc(/^https?:/.test(e.certificat) ? e.certificat : `../${e.certificat}`)}" target="_blank" rel="noopener" aria-label="Voir le diplôme : ${esc(e.court)}">${DOC}<span>Diplôme</span></a>`
+    : "";
+
+  // Une carte : la flèche d'abord, le titre et le lieu, puis la date et l'ajout au CV sur une même ligne à droite
   const carte = e => {
     const titre = e.type === "etude" ? e.title : e.role;
     const lieu = e.type === "etude" ? e.school : e.company;
@@ -75,11 +89,12 @@
           <p class="carte-meta">
             <span class="type"><span class="type-point" aria-hidden="true"></span>${NOMS[e.type]}</span>
             <span class="card-sub">${esc(lieu)}</span>
+            ${certificat(e)}
           </p>
         </div>
         <div class="carte-droite">
           <span class="date">${esc(e.date)}</span>
-          ${CV.interrupteur(e.id)}
+          ${rondCV(e)}
         </div>
       </div>
       <div class="card-cache" id="${e.id}-detail" inert>
@@ -211,23 +226,54 @@
       });
     });
 
-    // Rangées : un nom qui chevaucherait le précédent descend (ou monte) d'une rangée
-    const fins = { haut: [], bas: [] };
-    noms.forEach(n => {
-      const l = n.el.offsetWidth;
-      const gauche = Math.min(Math.max(n.centre - l / 2, 4), largeur - l - 4);
-      const cote = n.haut ? "haut" : "bas";
-      let r = fins[cote].findIndex(fin => fin + 10 <= gauche);
-      if (r === -1) { r = fins[cote].length; fins[cote].push(0); }
-      fins[cote][r] = gauche + l;
-      n.el.style.left = `${gauche}px`;
-      n.rangee = r;
-    });
-    const ligneY = Math.max(1, fins.haut.length) * H + 10;
-    piste.style.height = `${ligneY + 12 + Math.max(1, fins.bas.length) * H}px`;
+    // Une seule rangée de chaque côté : quand deux noms se chevauchent, ils se poussent
+    // sur le côté. Les noms qui se touchent forment un groupe, centré au mieux sur
+    // la position voulue de chacun.
+    const ECART_NOMS = 8;
+    const placer = liste => {
+      const groupes = [];
+      liste.sort((a, b) => a.centre - b.centre).forEach(n => {
+        n.l = n.el.offsetWidth;
+        let g = { noms: [n], largeur: n.l, somme: n.centre - n.l / 2 };
+        g.gauche = g.somme;
+        // Fusionne avec le groupe précédent tant qu'ils se chevauchent
+        while (groupes.length) {
+          const p = groupes.at(-1);
+          if (p.gauche + p.largeur + ECART_NOMS <= g.gauche) break;
+          groupes.pop();
+          const decalage = p.largeur + ECART_NOMS;
+          g = {
+            noms: [...p.noms, ...g.noms],
+            largeur: decalage + g.largeur,
+            somme: p.somme + g.somme - g.noms.length * decalage
+          };
+          g.gauche = g.somme / g.noms.length;
+        }
+        if (g.noms.length === 1) g.gauche = g.somme;
+        groupes.push(g);
+      });
+      // Pose les noms, sans sortir de la frise
+      let x = 4;
+      groupes.forEach(g => {
+        let gauche = Math.max(g.gauche, x);
+        g.noms.forEach(n => { n.gauche = gauche; gauche += n.l + ECART_NOMS; });
+        x = gauche;
+      });
+      let fin = largeur - 4;
+      [...liste].reverse().forEach(n => {
+        if (n.gauche + n.l > fin) n.gauche = fin - n.l;
+        fin = n.gauche - ECART_NOMS;
+      });
+      liste.forEach(n => { n.el.style.left = `${n.gauche}px`; });
+    };
+    placer(noms.filter(n => n.haut));
+    placer(noms.filter(n => !n.haut));
+
+    const ligneY = H + 10;
+    piste.style.height = `${ligneY + 12 + H}px`;
     piste.style.setProperty("--ligne-y", `${ligneY}px`);
     noms.forEach(n => {
-      n.el.style.top = n.haut ? `${ligneY - 14 - (n.rangee + 1) * H + 4}px` : `${ligneY + 12 + n.rangee * H}px`;
+      n.el.style.top = n.haut ? `${ligneY - 14 - H + 4}px` : `${ligneY + 12}px`;
     });
 
     // Frise collée en haut (grands écrans) : les cartes s'arrêtent juste dessous
@@ -263,12 +309,27 @@
     if (vers) { e.preventDefault(); aller(vers.dataset.vers); return; }
     // La flèche, mais aussi tout le haut de la carte (sauf l'ajout au CV)
     const tete = e.target.closest(".carte-tete");
-    if (!tete || e.target.closest(".cv-toggle")) return;
+    if (!tete || e.target.closest(".cv-rond, a")) return;
     const carte = tete.closest(".card");
     ouvrir(carte, !carte.classList.contains("is-ouvert"));
     carte.dataset.parMain = "1"; // ouverte ou fermée à la main : la frise n'y touche plus
   });
   let ouverteParFrise = null;
+
+  // Ajout / retrait du CV : une petite bulle « Sur le CV » ou « Retiré du CV » monte au-dessus du rond et s'efface
+  document.querySelector(".cards").addEventListener("change", e => {
+    const input = e.target.closest(".cv-rond input");
+    if (!input) return;
+    const rond = input.closest(".cv-rond");
+    rond.querySelector(".cv-bulle")?.remove();
+    const bulle = document.createElement("span");
+    bulle.className = "cv-bulle";
+    bulle.setAttribute("aria-hidden", "true");
+    bulle.textContent = input.checked ? "Sur le CV" : "Retiré du CV";
+    rond.append(bulle);
+    bulle.addEventListener("animationend", () => bulle.remove());
+    setTimeout(() => bulle.remove(), 1600); // au cas où l'animation ne se termine pas (onglet en arrière-plan)
+  });
 
   const aller = id => {
     const carteCible = document.getElementById(id);
